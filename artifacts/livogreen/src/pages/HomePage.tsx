@@ -44,7 +44,7 @@ export function HomePage() {
               </ul>
               <div className="pt-4">
                 <Button size="lg" asChild>
-                  <Link href="/products?category=Moringa+Powders">Abhi Kharidein</Link>
+                  <Link href="/products?category=Moringa+Powders">Buy Now</Link>
                 </Button>
               </div>
             </div>
@@ -86,7 +86,7 @@ export function HomePage() {
               </div>
               <div className="pt-6">
                 <Button variant="secondary" size="lg" asChild>
-                  <Link href="/product/9">Abhi Kharidein</Link>
+                  <Link href="/product/9">Buy Now</Link>
                 </Button>
               </div>
             </div>
@@ -114,7 +114,7 @@ export function HomePage() {
                 <span className="px-4 py-2 bg-muted rounded-full text-sm font-medium">High Fiber</span>
               </div>
               <Button size="lg" asChild>
-                <Link href="/products?category=Healthy+Snacks">Abhi Kharidein</Link>
+                <Link href="/products?category=Healthy+Snacks">Buy Now</Link>
               </Button>
             </div>
             <div className="flex-1 w-full">

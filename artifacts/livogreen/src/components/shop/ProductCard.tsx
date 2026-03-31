@@ -67,7 +67,9 @@ export function ProductCard({ product }: ProductCardProps) {
           </Link>
           <div className="flex items-center gap-2 mt-1">
             <RatingStars rating={product.rating} />
-            <span className="text-xs text-muted-foreground">({product.reviews.length})</span>
+            {product.reviews.length > 0 && (
+              <span className="text-xs text-muted-foreground">({product.reviews.length})</span>
+            )}
           </div>
         </div>
         
@@ -81,7 +83,7 @@ export function ProductCard({ product }: ProductCardProps) {
             Add to Cart
           </Button>
           <Button className="w-full text-xs" onClick={handleBuyNow}>
-            Abhi Kharidein
+            Buy Now
           </Button>
         </div>
       </div>

@@ -20,6 +20,7 @@ export function ProductDetailPage() {
   const [selectedSize, setSelectedSize] = useState(product?.sizes?.[0]);
   const [selectedFlavor, setSelectedFlavor] = useState(product?.flavors?.[0]);
   const [quantity, setQuantity] = useState(1);
+  const [localReviews, setLocalReviews] = useState<import("@/data/products").Review[]>([]);
   const [reviewForm, setReviewForm] = useState({ name: "", rating: 5, text: "" });
 
   if (!product) {
@@ -56,7 +57,15 @@ export function ProductDetailPage() {
       toast({ title: "Error", description: "Please fill all fields", variant: "destructive" });
       return;
     }
-    toast({ title: "Success", description: "Review submitted successfully!" });
+    const newReview = {
+      id: Date.now(),
+      name: reviewForm.name,
+      rating: reviewForm.rating,
+      date: new Date().toISOString().split("T")[0],
+      text: reviewForm.text,
+    };
+    setLocalReviews(prev => [newReview, ...prev]);
+    toast({ title: "Thank you!", description: "Your review has been submitted." });
     setReviewForm({ name: "", rating: 5, text: "" });
   };
 
@@ -85,7 +94,7 @@ export function ProductDetailPage() {
               <RatingStars rating={product.rating} size={20} />
               <span className="text-sm font-medium ml-2">{product.rating}</span>
             </div>
-            <span className="text-muted-foreground text-sm">({product.reviews.length} reviews)</span>
+            <span className="text-muted-foreground text-sm">({localReviews.length} {localReviews.length === 1 ? "review" : "reviews"})</span>
           </div>
 
           <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
@@ -162,7 +171,7 @@ export function ProductDetailPage() {
               Add to Cart
             </Button>
             <Button size="lg" className="flex-1 h-14 text-lg" onClick={handleBuyNow}>
-              Abhi Kharidein
+              Buy Now
             </Button>
           </div>
         </div>
@@ -185,20 +194,28 @@ export function ProductDetailPage() {
       <div className="max-w-4xl mx-auto">
         <h2 className="text-2xl font-bold mb-8 text-center">Customer Reviews</h2>
         
-        <div className="space-y-6 mb-12">
-          {product.reviews.map(review => (
-            <div key={review.id} className="bg-card border rounded-2xl p-6">
-              <div className="flex justify-between items-start mb-4">
-                <div>
-                  <h4 className="font-bold">{review.name}</h4>
-                  <RatingStars rating={review.rating} className="mt-1" />
+        {localReviews.length === 0 ? (
+          <div className="text-center py-16 mb-12 bg-card border border-dashed rounded-2xl">
+            <div className="text-5xl mb-4">★</div>
+            <h3 className="text-xl font-semibold text-foreground mb-2">No Reviews Yet</h3>
+            <p className="text-muted-foreground">Be the first to share your experience with this product!</p>
+          </div>
+        ) : (
+          <div className="space-y-6 mb-12">
+            {localReviews.map(review => (
+              <div key={review.id} className="bg-card border rounded-2xl p-6">
+                <div className="flex justify-between items-start mb-4">
+                  <div>
+                    <h4 className="font-bold">{review.name}</h4>
+                    <RatingStars rating={review.rating} className="mt-1" />
+                  </div>
+                  <span className="text-sm text-muted-foreground">{new Date(review.date).toLocaleDateString()}</span>
                 </div>
-                <span className="text-sm text-muted-foreground">{new Date(review.date).toLocaleDateString()}</span>
+                <p className="text-foreground/80">{review.text}</p>
               </div>
-              <p className="text-foreground/80">{review.text}</p>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
 
         {/* Write Review */}
         <div className="bg-muted/30 border rounded-3xl p-8">

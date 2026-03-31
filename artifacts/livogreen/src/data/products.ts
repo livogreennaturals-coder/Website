@@ -8,6 +8,8 @@ import productMoringa from "@assets/product-moringa.png";
 import productAshwagandha from "@assets/product-ashwagandha.png";
 import productKurkure from "@assets/product-kurkure.png";
 import productChocolate from "@assets/product-chocolate.png";
+import productMakhana from "@assets/product-makhana.png";
+import productChocoBar from "@assets/product-choco-bar.png";
 import productSeeds from "@assets/product-seeds.png";
 
 export interface Review {
@@ -21,7 +23,7 @@ export interface Review {
 export interface Product {
   id: number;
   name: string;
-  category: "Moringa Powders" | "Healthy Snacks" | "Other Supplements" | "Seeds" | "Chocolates";
+  category: "Moringa Powders" | "Healthy Snacks" | "Other Supplements" | "Seeds" | "Healthy Treats";
   basePrice: number;
   rating: number;
   image: string;
@@ -33,11 +35,6 @@ export interface Product {
   featured?: boolean;
 }
 
-const defaultReviews = [
-  { id: 1, name: "Priya S.", rating: 5, date: "2024-02-15", text: "Absolutely love the taste! My kids don't even realize they're eating something healthy." },
-  { id: 2, name: "Rahul M.", rating: 4, date: "2024-01-20", text: "Great quality product. I mix it with my morning smoothie." },
-  { id: 3, name: "Anita V.", rating: 5, date: "2024-03-01", text: "Will definitely buy again. Fresh and vibrant color." }
-];
 
 export const products: Product[] = [
   // Moringa Powders
@@ -51,7 +48,7 @@ export const products: Product[] = [
     description: "Our signature Moringa powder infused with rich, dark cocoa. The perfect way to make healthy milkshakes for kids.",
     benefits: ["Rich in Iron", "Antioxidant powerhouse", "Kid-friendly taste"],
     sizes: [{ label: "100g", price: 299 }, { label: "250g", price: 599 }, { label: "500g", price: 999 }],
-    reviews: defaultReviews,
+    reviews: [],
     featured: true
   },
   {
@@ -64,7 +61,7 @@ export const products: Product[] = [
     description: "Refreshing mint flavor meets the superfood power of Moringa. Great for morning teas or summer drinks.",
     benefits: ["Aids digestion", "Refreshing", "Energy boost"],
     sizes: [{ label: "100g", price: 299 }, { label: "250g", price: 599 }, { label: "500g", price: 999 }],
-    reviews: defaultReviews
+    reviews: []
   },
   {
     id: 3,
@@ -76,7 +73,7 @@ export const products: Product[] = [
     description: "Tropical mango sweetness mixed with nutritious Moringa. A summer delight all year round.",
     benefits: ["Vitamin C rich", "Immunity booster", "Delicious flavor"],
     sizes: [{ label: "100g", price: 299 }, { label: "250g", price: 599 }, { label: "500g", price: 999 }],
-    reviews: defaultReviews
+    reviews: []
   },
   {
     id: 4,
@@ -88,7 +85,7 @@ export const products: Product[] = [
     description: "Tangy citrus notes complementing the earthy Moringa. Start your day with a zest.",
     benefits: ["High Vitamin C", "Revitalizing", "Skin health"],
     sizes: [{ label: "100g", price: 299 }, { label: "250g", price: 599 }, { label: "500g", price: 999 }],
-    reviews: defaultReviews
+    reviews: []
   },
   {
     id: 5,
@@ -100,7 +97,7 @@ export const products: Product[] = [
     description: "Pure, shade-dried, unflavored Moringa powder. The raw superfood power from the finest Indian farms.",
     benefits: ["7x Vitamin C of Oranges", "High Calcium", "Pure & Natural"],
     sizes: [{ label: "100g", price: 249 }, { label: "250g", price: 499 }, { label: "500g", price: 899 }],
-    reviews: defaultReviews,
+    reviews: [],
     featured: true
   },
 
@@ -116,7 +113,7 @@ export const products: Product[] = [
     benefits: ["Baked not fried", "No preservatives", "Rich in fiber"],
     sizes: [{ label: "100g", price: 79 }, { label: "250g", price: 149 }, { label: "500g", price: 249 }],
     flavors: ["Masala", "Normal", "Spicy"],
-    reviews: defaultReviews,
+    reviews: [],
     featured: true
   },
   {
@@ -130,7 +127,7 @@ export const products: Product[] = [
     benefits: ["Low calories", "Healthy fats", "Satisfying crunch"],
     sizes: [{ label: "100g", price: 79 }, { label: "250g", price: 149 }, { label: "500g", price: 249 }],
     flavors: ["Masala", "Normal", "Spicy"],
-    reviews: defaultReviews
+    reviews: []
   },
   {
     id: 8,
@@ -138,12 +135,12 @@ export const products: Product[] = [
     category: "Healthy Snacks",
     basePrice: 99,
     rating: 4.8,
-    image: productKurkure, // placeholder
-    description: "Roasted foxnuts coated with our special Moringa spice blend. The ultimate super-snack.",
+    image: productMakhana,
+    description: "Premium roasted fox nuts (makhana) lightly coated with Moringa powder and spices. A guilt-free, protein-rich super-snack loved by all ages.",
     benefits: ["High protein", "Weight management", "Rich in antioxidants"],
     sizes: [{ label: "100g", price: 99 }, { label: "250g", price: 189 }, { label: "500g", price: 299 }],
     flavors: ["Masala", "Normal", "Spicy"],
-    reviews: defaultReviews,
+    reviews: [],
     featured: true
   },
 
@@ -158,7 +155,7 @@ export const products: Product[] = [
     description: "Premium Ashwagandha root powder. An ancient Ayurvedic adaptogen for modern stress.",
     benefits: ["Reduces stress", "Boosts stamina", "Improves sleep quality"],
     sizes: [{ label: "100g", price: 349 }, { label: "250g", price: 699 }, { label: "500g", price: 1199 }],
-    reviews: defaultReviews,
+    reviews: [],
     featured: true
   },
 
@@ -173,7 +170,7 @@ export const products: Product[] = [
     description: "Premium grade, perfectly roasted pumpkin seeds. A powerhouse of zinc and magnesium.",
     benefits: ["Heart healthy", "Rich in Zinc", "Good for sleep"],
     sizes: [{ label: "100g", price: 199 }, { label: "250g", price: 399 }, { label: "500g", price: 699 }],
-    reviews: defaultReviews
+    reviews: []
   },
   {
     id: 11,
@@ -185,7 +182,7 @@ export const products: Product[] = [
     description: "Raw, unroasted chia seeds. The perfect addition to your smoothies and puddings.",
     benefits: ["Omega-3 rich", "High fiber", "Hydrating"],
     sizes: [{ label: "100g", price: 179 }, { label: "250g", price: 349 }, { label: "500g", price: 599 }],
-    reviews: defaultReviews
+    reviews: []
   },
   {
     id: 12,
@@ -197,7 +194,7 @@ export const products: Product[] = [
     description: "Nutrient-dense flax seeds. Great for heart health and digestion.",
     benefits: ["Improves digestion", "Heart healthy", "Skin glow"],
     sizes: [{ label: "100g", price: 149 }, { label: "250g", price: 299 }, { label: "500g", price: 499 }],
-    reviews: defaultReviews
+    reviews: []
   },
   {
     id: 13,
@@ -209,7 +206,7 @@ export const products: Product[] = [
     description: "Crunchy, delicious sunflower seeds loaded with Vitamin E.",
     benefits: ["Vitamin E rich", "Immune support", "Healthy skin"],
     sizes: [{ label: "100g", price: 149 }, { label: "250g", price: 299 }, { label: "500g", price: 499 }],
-    reviews: defaultReviews
+    reviews: []
   },
   {
     id: 14,
@@ -221,21 +218,21 @@ export const products: Product[] = [
     description: "White sesame seeds, perfect for cooking, baking, or sprinkling on salads.",
     benefits: ["High Calcium", "Bone health", "Warming food"],
     sizes: [{ label: "100g", price: 129 }, { label: "250g", price: 249 }, { label: "500g", price: 399 }],
-    reviews: defaultReviews
+    reviews: []
   },
 
-  // Chocolates
+  // Healthy Treats
   {
     id: 15,
-    name: "Moringa Powder Chocolates",
-    category: "Chocolates",
+    name: "Moringa Chocolate Bar",
+    category: "Healthy Treats",
     basePrice: 199,
     rating: 4.9,
-    image: productChocolate,
-    description: "Decadent dark chocolate infused with the goodness of Moringa. The smartest way to eat chocolate.",
-    benefits: ["Antioxidant rich", "Mood booster", "Guilt-free dessert"],
+    image: productChocoBar,
+    description: "A real, solid dark chocolate bar crafted with premium cocoa and enriched with Moringa powder. Every bite gives you the rich taste of fine chocolate with the hidden power of a superfood. A smarter, healthier indulgence.",
+    benefits: ["Real dark chocolate bar", "Moringa-enriched treat", "Antioxidant rich", "Mood booster", "Guilt-free dessert"],
     sizes: [{ label: "100g", price: 199 }, { label: "250g", price: 399 }, { label: "500g", price: 699 }],
-    reviews: defaultReviews,
+    reviews: [],
     featured: true
   }
 ];

@@ -105,7 +105,7 @@ export function HeroSlider() {
                 </p>
                 <Button size="lg" className="text-lg px-8 py-6 rounded-full shadow-xl" asChild>
                   <Link href={slide.path}>
-                    Abhi Kharidein
+                    Buy Now
                   </Link>
                 </Button>
               </motion.div>

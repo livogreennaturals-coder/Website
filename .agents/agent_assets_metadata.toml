@@ -60,3 +60,15 @@ id = "ktt58Lrr1V9FBLGXeySO3"
 uri = "file://attached_assets/product-seeds.png"
 type = "image"
 title = "Seeds Variety"
+
+[[generated]]
+id = "BvD8qa6Fw85ZOCfU6WmrF"
+uri = "file://attached_assets/product-makhana.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "kpEjnWNQTxNb_FwpoqZDN"
+uri = "file://attached_assets/product-choco-bar.png"
+type = "image"
+title = "generated_image"

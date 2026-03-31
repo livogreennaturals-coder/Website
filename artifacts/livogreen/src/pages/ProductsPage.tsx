@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const CATEGORIES = ["All", "Moringa Powders", "Healthy Snacks", "Other Supplements", "Seeds", "Chocolates"];
+const CATEGORIES = ["All", "Moringa Powders", "Healthy Snacks", "Other Supplements", "Seeds", "Healthy Treats"];
 
 export function ProductsPage() {
   const [location] = useLocation();
