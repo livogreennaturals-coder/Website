@@ -72,3 +72,33 @@ id = "kpEjnWNQTxNb_FwpoqZDN"
 uri = "file://attached_assets/product-choco-bar.png"
 type = "image"
 title = "generated_image"
+
+[[generated]]
+id = "5pFR4vPRpDJGVNbOnj5ef"
+uri = "file://attached_assets/dehy-dragon-fruit.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "zWxJZ20nmM8Jma8f4gC9J"
+uri = "file://attached_assets/dehy-mango.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "Nr3zk8V8FINPl_9-6jp2s"
+uri = "file://attached_assets/dehy-kiwi.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "01QhUATS0RjMYqVTusJJQ"
+uri = "file://attached_assets/dehy-pineapple.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "MYwG2891y6vMUcseZUuXr"
+uri = "file://attached_assets/dehy-apple-cinnamon.png"
+type = "image"
+title = "generated_image"

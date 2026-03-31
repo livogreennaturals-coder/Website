@@ -4,7 +4,11 @@ import { ProductCard } from "@/components/shop/ProductCard";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { CheckCircle2, Leaf, ShieldCheck, HeartHandshake, Zap, Dumbbell, Baby, Briefcase } from "lucide-react";
+import { CheckCircle2, Leaf, ShieldCheck, HeartHandshake, Zap, Dumbbell, Baby, Briefcase, Sparkles, Droplets, Sun } from "lucide-react";
+import { useRef } from "react";
+import { useCart } from "@/context/CartContext";
+import { useLocation } from "wouter";
+import { toast } from "@/hooks/use-toast";
 
 import productMoringa from "@assets/product-moringa.png";
 import productAshwagandha from "@assets/product-ashwagandha.png";
@@ -12,6 +16,10 @@ import heroKurkure from "@assets/hero-kurkure.png";
 
 export function HomePage() {
   const featuredProducts = products.filter(p => p.featured).slice(0, 6);
+  const dehyProducts = products.filter(p => p.category === "Dehydrated Fruit Snacks");
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const { addItem } = useCart();
+  const [, setLocation] = useLocation();
 
   return (
     <div className="w-full">
@@ -126,7 +134,124 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Section 5: Target Audience */}
+      {/* Section 5: Dehydrated Fruit Snacks Slider */}
+      <section className="py-24 bg-gradient-to-br from-orange-50 via-yellow-50 to-pink-50 overflow-hidden">
+        <div className="container mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto mb-6">
+            <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-700 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+              <Sparkles className="w-4 h-4" /> New Premium Category
+            </div>
+            <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-4">
+              Dehydrated <span className="text-orange-500">Fruit Snacks</span>
+            </h2>
+            <p className="text-muted-foreground text-lg leading-relaxed">
+              Slow-dried to lock in 100% natural nutrition. Zero added sugar, zero preservatives — just pure, crunchy, nature-made goodness.
+            </p>
+          </div>
+
+          {/* Trust Badges */}
+          <div className="flex flex-wrap justify-center gap-4 mb-12">
+            {[
+              { icon: <Sun className="w-4 h-4" />, label: "Slow-Dried to Lock In Nutrients" },
+              { icon: <Droplets className="w-4 h-4" />, label: "Zero Added Sugar" },
+              { icon: <Leaf className="w-4 h-4" />, label: "No Preservatives Added" },
+              { icon: <CheckCircle2 className="w-4 h-4" />, label: "100% Natural Nutrition" },
+            ].map((badge, i) => (
+              <div key={i} className="flex items-center gap-2 bg-white/80 backdrop-blur px-4 py-2 rounded-full border border-orange-200 text-sm font-medium text-foreground shadow-sm">
+                <span className="text-orange-500">{badge.icon}</span>
+                {badge.label}
+              </div>
+            ))}
+          </div>
+
+          {/* Horizontal Scroll Slider */}
+          <div
+            ref={sliderRef}
+            className="flex gap-6 overflow-x-auto pb-6 snap-x snap-mandatory scrollbar-hide"
+            style={{ scrollbarWidth: "none" }}
+          >
+            {dehyProducts.map((product, index) => (
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: index * 0.1 }}
+                whileHover={{ y: -6, scale: 1.02 }}
+                className="flex-none w-64 sm:w-72 snap-start bg-white rounded-3xl shadow-md border border-orange-100 overflow-hidden"
+              >
+                <Link href={`/product/${product.id}`} className="block relative aspect-square overflow-hidden bg-gradient-to-br from-orange-50 to-yellow-50">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute top-3 left-3 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-full">
+                    NEW
+                  </div>
+                </Link>
+                <div className="p-5 space-y-3">
+                  <Link href={`/product/${product.id}`}>
+                    <h3 className="font-bold text-foreground text-base leading-tight hover:text-orange-500 transition-colors">
+                      {product.name}
+                    </h3>
+                  </Link>
+                  <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">{product.description}</p>
+                  <div className="flex items-center justify-between pt-1">
+                    <span className="text-xl font-black text-orange-500">₹{product.basePrice}</span>
+                    <span className="text-xs text-muted-foreground">100g onwards</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 pt-1">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="text-xs border-orange-200 hover:bg-orange-50 hover:text-orange-600"
+                      onClick={() => {
+                        addItem({
+                          productId: product.id,
+                          name: product.name,
+                          price: product.basePrice,
+                          image: product.image,
+                          quantity: 1,
+                          size: product.sizes?.[0]?.label,
+                        });
+                        toast({ title: "Added!", description: `${product.name} added to cart.` });
+                      }}
+                    >
+                      Add to Cart
+                    </Button>
+                    <Button
+                      size="sm"
+                      className="text-xs bg-orange-500 hover:bg-orange-600 text-white"
+                      onClick={() => {
+                        addItem({
+                          productId: product.id,
+                          name: product.name,
+                          price: product.basePrice,
+                          image: product.image,
+                          quantity: 1,
+                          size: product.sizes?.[0]?.label,
+                        });
+                        setLocation("/checkout");
+                      }}
+                    >
+                      Buy Now
+                    </Button>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="text-center mt-8">
+            <Button variant="outline" size="lg" asChild className="border-orange-300 text-orange-600 hover:bg-orange-50">
+              <Link href="/products?category=Dehydrated+Fruit+Snacks">View All Dehydrated Fruits &rarr;</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 6: Target Audience */}
       <section className="py-20 bg-card border-y">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto mb-16">

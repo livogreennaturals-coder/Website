@@ -11,6 +11,11 @@ import productChocolate from "@assets/product-chocolate.png";
 import productMakhana from "@assets/product-makhana.png";
 import productChocoBar from "@assets/product-choco-bar.png";
 import productSeeds from "@assets/product-seeds.png";
+import dehyDragonFruit from "@assets/dehy-dragon-fruit.png";
+import dehyMango from "@assets/dehy-mango.png";
+import dehyKiwi from "@assets/dehy-kiwi.png";
+import dehyPineapple from "@assets/dehy-pineapple.png";
+import dehyAppleCinnamon from "@assets/dehy-apple-cinnamon.png";
 
 export interface Review {
   id: number;
@@ -23,7 +28,7 @@ export interface Review {
 export interface Product {
   id: number;
   name: string;
-  category: "Moringa Powders" | "Healthy Snacks" | "Other Supplements" | "Seeds" | "Healthy Treats";
+  category: "Moringa Powders" | "Healthy Snacks" | "Other Supplements" | "Seeds" | "Healthy Treats" | "Dehydrated Fruit Snacks";
   basePrice: number;
   rating: number;
   image: string;
@@ -234,6 +239,70 @@ export const products: Product[] = [
     sizes: [{ label: "100g", price: 199 }, { label: "250g", price: 399 }, { label: "500g", price: 699 }],
     reviews: [],
     featured: true
+  },
+
+  // Dehydrated Fruit Snacks
+  {
+    id: 16,
+    name: "Dehydrated Dragon Fruit Slices",
+    category: "Dehydrated Fruit Snacks",
+    basePrice: 249,
+    rating: 4.9,
+    image: dehyDragonFruit,
+    description: "Exotic, bright pink-purple dragon fruit slices, slow-dried to lock in every bit of their stunning color and natural nutrition. A premium, zero-sugar treat unlike anything you have tasted before.",
+    benefits: ["Zero added sugar", "No preservatives", "Rich in antioxidants", "Slow-dried to lock in nutrients", "100% natural"],
+    sizes: [{ label: "100g", price: 249 }, { label: "250g", price: 549 }, { label: "500g", price: 999 }],
+    reviews: [],
+    featured: true
+  },
+  {
+    id: 17,
+    name: "Dehydrated Mango Slices",
+    category: "Dehydrated Fruit Snacks",
+    basePrice: 199,
+    rating: 4.8,
+    image: dehyMango,
+    description: "Golden yellow, naturally chewy mango slices — the original Indian candy, reimagined with zero sugar. Slow-dehydrated to concentrate the sweetness and preserve all the vitamins of fresh Alphonso mangoes.",
+    benefits: ["Natural candy sweetness", "Zero added sugar", "Rich in Vitamin A", "Slow-dried to lock in nutrients", "No preservatives"],
+    sizes: [{ label: "100g", price: 199 }, { label: "250g", price: 449 }, { label: "500g", price: 849 }],
+    reviews: [],
+    featured: true
+  },
+  {
+    id: 18,
+    name: "Dehydrated Kiwi Slices",
+    category: "Dehydrated Fruit Snacks",
+    basePrice: 229,
+    rating: 4.7,
+    image: dehyKiwi,
+    description: "Vibrant green kiwi rounds with a beautiful star-like cross-section — as stunning to look at as they are to eat. Packed with Vitamin C and perfect for kids and health enthusiasts alike.",
+    benefits: ["High Vitamin C", "Zero added sugar", "Kid-friendly", "Slow-dried to lock in nutrients", "No preservatives"],
+    sizes: [{ label: "100g", price: 229 }, { label: "250g", price: 499 }, { label: "500g", price: 949 }],
+    reviews: []
+  },
+  {
+    id: 19,
+    name: "Dehydrated Pineapple Rings",
+    category: "Dehydrated Fruit Snacks",
+    basePrice: 189,
+    rating: 4.7,
+    image: dehyPineapple,
+    description: "Bright yellow pineapple rings with a rugged texture and an irresistible sweet & tangy punch. Slow-dried to perfection, these tropical bites are a natural mood booster — no sugar needed.",
+    benefits: ["Sweet & tangy flavor", "Zero added sugar", "Aids digestion", "Slow-dried to lock in nutrients", "No preservatives"],
+    sizes: [{ label: "100g", price: 189 }, { label: "250g", price: 429 }, { label: "500g", price: 799 }],
+    reviews: []
+  },
+  {
+    id: 20,
+    name: "Dehydrated Apple Cinnamon Chips",
+    category: "Dehydrated Fruit Snacks",
+    basePrice: 179,
+    rating: 4.8,
+    image: dehyAppleCinnamon,
+    description: "Thinly sliced apple chips with red skin edges, dusted with a warm hint of cinnamon. The ultimate gym and fitness snack — light, crispy, naturally sweet, and loaded with fiber and antioxidants.",
+    benefits: ["Gym & fitness friendly", "High in fiber", "Zero added sugar", "Slow-dried to lock in nutrients", "No preservatives"],
+    sizes: [{ label: "100g", price: 179 }, { label: "250g", price: 399 }, { label: "500g", price: 749 }],
+    reviews: []
   }
 ];
 
