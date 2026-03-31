@@ -1,0 +1,62 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "hvFZDfD__A8HdipSIc8N8"
+uri = "file://attached_assets/hero-moringa.png"
+type = "image"
+title = "Moringa Powder Hero"
+
+[[generated]]
+id = "5aqCvDuuQpSpJglH1Zpzr"
+uri = "file://attached_assets/hero-seeds.png"
+type = "image"
+title = "Seeds Mix Hero"
+
+[[generated]]
+id = "JEaNNdr8xfwlqXh_mmjIt"
+uri = "file://attached_assets/hero-chips.png"
+type = "image"
+title = "Moringa Chips Hero"
+
+[[generated]]
+id = "YStlI5kqvQI0rZmMdTmew"
+uri = "file://attached_assets/hero-kurkure.png"
+type = "image"
+title = "Moringa Kurkure Hero"
+
+[[generated]]
+id = "gqcNbyctIiGCyAZUBoKMQ"
+uri = "file://attached_assets/hero-lifestyle.png"
+type = "image"
+title = "Lifestyle Hero"
+
+[[generated]]
+id = "CO5cldiQ4C3JWBKzQ67F3"
+uri = "file://attached_assets/product-moringa.png"
+type = "image"
+title = "Moringa Powder Product"
+
+[[generated]]
+id = "h4_dZ651mW30ga8cf7Vp4"
+uri = "file://attached_assets/product-ashwagandha.png"
+type = "image"
+title = "Ashwagandha Powder"
+
+[[generated]]
+id = "Fu7FcfX6tLcFrNYC8CsED"
+uri = "file://attached_assets/product-kurkure.png"
+type = "image"
+title = "Moringa Kurkure Snack"
+
+[[generated]]
+id = "nQLMtWB4FONodMOHAmKa0"
+uri = "file://attached_assets/product-chocolate.png"
+type = "image"
+title = "Chocolate Moringa"
+
+[[generated]]
+id = "ktt58Lrr1V9FBLGXeySO3"
+uri = "file://attached_assets/product-seeds.png"
+type = "image"
+title = "Seeds Variety"

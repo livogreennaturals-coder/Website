@@ -1,0 +1,90 @@
+"Create a complete, modern, and user-friendly E-commerce website for a health food brand named Livogreen. The primary domain is livogreen.com.
+
+1. Brand Concept & USP:
+Livogreen focuses on blending Taste and Health. We are solving the problem that healthy supplements like Moringa often taste bad. We offer unique, flavored Moringa products and healthy snacks.
+
+2. Design & Vibe (Crucial):
+
+Vibe: The website must feel Smooth, Professional, Lively, Happy, and Trustworthy. It should not look boring or 'medical'. Use micro-interactions and smooth scroll animations to create a premium feel.
+
+Color Palette: A energetic combination of Fresh Green, Clean White, and Rich Earthy Brown. Avoid using single colors; use a vibrant mix that evokes a sense of natural health and delicious taste (a 'funny' yet happy feel).
+
+Primary CTA (Button Text): Use "Abhi Kharidein" (Buy Now) throughout the site.
+
+3. Site Structure & Content:
+
+A. Navigation Bar: Home, All Products, About Us, Contact Us. Also include a Cart Icon and a Search Bar.
+
+B. Home Page Layout (Follow strictly):
+
+Section 1 (Hero Slider): A large, high-quality, auto-sliding banner displaying 5 distinct images: 1. Moringa Powder, 2. Healthy Seeds Mix, 3. Moringa Chips, 4. Moringa Kurkure, 5. Livogreen Brand Lifestyle shot.
+
+Section 2 (Educational - Right Image, Left Text): Focus on Moringa Powder. Right side: High-res product image. Left side: Text explaining 'Source (kaha se banata hai)', 'Process (kaise banata hai)', and 'Why use it (benefits for health & energy)'.
+
+Section 3 (Educational - Left Image, Right Text): Focus on Ashwagandha Powder. Left side: Product image. Right side: Text explaining benefits for stress, energy, and overall wellness.
+
+Section 4 (Product Highlight - Right Image, Left Text): Focus on Moringa Snacks (Kurkure). Right side: Image of the tasty Kurkure. Left side: Copy about how we combine taste with the health of Moringa.
+
+C. All Products Page (Shop):
+
+Display a grid of all available products.
+
+Include Category Filters on the sidebar or top (Categories: Moringa Powders, Healthy Snacks, Other Supplements, Seeds, Chocolates).
+
+D. Product Detail Page (Functionality):
+
+When a product is opened, show a detailed view.
+
+Variants: Allow users to select Flavor (if applicable) and strictly include a drop-down for Size with three options: 100g, 250g, 500g. Prices must change based on size selection.
+
+Buttons: 'Add to Cart' and 'Abhi Kharidein' (Buy Now).
+
+Rating & Review Section: An interactive section where customers can see existing ratings, submit their own star rating, leave their name, and write a review about the product.
+
+E. Contact Page:
+
+Display Company Name: Livogreen.
+
+Email: livogreen@gmail.com.
+
+Number: 9952879388.
+
+Address: Vikas Kunj, Loni, Ghaziabad, 201102.
+
+Include a standard Contact Form (Name, Email, Message).
+
+4. Product Inventory Structure (For the Shop Page):
+
+Category 1: Moringa Powder (Flavored)
+
+5 Products: Chocolate Moringa, Mint Moringa, Mango Moringa, Orange Moringa, Natural Moringa.
+
+Category 2: Healthy Snacks (All have 3 Flavors: Masala, Normal, Spicy)
+
+3 Product Types: Moringa Kurkure, Moringa Chips, Moringa Makhana.
+
+Category 3: Other Supplements
+
+Product: Ashwagandha Powder.
+
+Category 4: Seeds (5 Types)
+
+Products: Pumpkin Seeds, Chia Seeds, Flax Seeds, Sunflower Seeds, Sesame Seeds.
+
+Category 5: Treats
+
+Product: Moringa Powder Chocolates.
+
+5. E-commerce & Checkout Workflow:
+
+Implement a fully functional Shopping Cart.
+
+Clicking 'Add to Cart' animates the item into the cart without leaving the page.
+
+Clicking 'Abhi Kharidein' redirects immediately to the checkout page.
+
+The checkout process must be smooth (Amazon-style), collecting Shipping Address, and offering payment options including UPI, Cards, Netbanking, and Cash on Delivery (COD).
+
+Target Audience Focus: Ensure the imagery and text appeal to Gym goers (protein/energy), Kids (tasty healthy snacks), and Office workers (stress relief/quick health).
+
+Generate this website with a focus on high-performance mobile responsiveness."
