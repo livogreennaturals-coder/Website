@@ -1,5 +1,4 @@
 uploads = []
-outputs = []
 
 [[generated]]
 id = "hvFZDfD__A8HdipSIc8N8"
@@ -102,3 +101,9 @@ id = "MYwG2891y6vMUcseZUuXr"
 uri = "file://attached_assets/dehy-apple-cinnamon.png"
 type = "image"
 title = "generated_image"
+
+[[outputs]]
+id = "XdQ3PNy8TGppROcf-xi1U"
+uri = "file://README.md"
+type = "text"
+title = "Livogreen — Local Setup Guide (README.md)"

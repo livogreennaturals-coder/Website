@@ -23,6 +23,7 @@ import { CartProvider } from "@/context/CartContext";
 
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { OnboardingGuide } from "@/components/OnboardingGuide";
 import { HomePage } from "@/pages/HomePage";
 import { ProductsPage } from "@/pages/ProductsPage";
 import { ProductDetailPage } from "@/pages/ProductDetailPage";
@@ -35,6 +36,7 @@ function Router() {
   return (
     <div className="min-h-screen flex flex-col font-sans">
       <Navbar />
+      <OnboardingGuide />
       <main className="flex-1">
         <Switch>
           <Route path="/" component={HomePage} />

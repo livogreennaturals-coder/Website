@@ -43,5 +43,34 @@
     "total": 299,
     "savedAt": "2026-04-03T18:36:35.665Z",
     "emailSent": true
+  },
+  {
+    "orderId": "LG-632483",
+    "orderDate": "4 April 2026 at 12:13 am",
+    "customerName": "bharat",
+    "customerEmail": "ndjsabndjsb@gmail.com",
+    "customerPhone": "9953879388",
+    "address": "ehwhdewjde, dewnsdkws",
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "pincode": "201102",
+    "paymentMethod": "Cash on Delivery",
+    "items": [
+      {
+        "name": "Natural Moringa Powder",
+        "quantity": 1,
+        "price": 249,
+        "size": "100g"
+      },
+      {
+        "name": "Orange Moringa Powder",
+        "quantity": 1,
+        "price": 299,
+        "size": "100g"
+      }
+    ],
+    "total": 548,
+    "savedAt": "2026-04-03T18:43:03.695Z",
+    "emailSent": true
   }
 ]
