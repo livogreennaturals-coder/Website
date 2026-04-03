@@ -1,96 +1,194 @@
-# Workspace
+# Livogreen — Health Food Brand E-Commerce Website
 
-## Overview
+## Project Overview
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+A complete, modern e-commerce website for **Livogreen** — an Indian health food brand
+specializing in Moringa powders, healthy snacks, seeds, and dehydrated fruit snacks.
 
-## Stack
+Built as a pnpm monorepo with two main services:
+- **Frontend** (`artifacts/livogreen`) — React + Vite website
+- **Backend** (`artifacts/api-server`) — Express API server (order management + email)
 
-- **Monorepo tool**: pnpm workspaces
-- **Node.js version**: 24
-- **Package manager**: pnpm
-- **TypeScript version**: 5.9
-- **API framework**: Express 5
-- **Database**: PostgreSQL + Drizzle ORM
-- **Validation**: Zod (`zod/v4`), `drizzle-zod`
-- **API codegen**: Orval (from OpenAPI spec)
-- **Build**: esbuild (CJS bundle)
+---
 
-## Structure
+## Complete File Structure Map
 
 ```text
-artifacts-monorepo/
-├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
-├── lib/                    # Shared libraries
-│   ├── api-spec/           # OpenAPI spec + Orval codegen config
-│   ├── api-client-react/   # Generated React Query hooks
-│   ├── api-zod/            # Generated Zod schemas from OpenAPI
-│   └── db/                 # Drizzle ORM schema + DB connection
-├── scripts/                # Utility scripts (single workspace package)
-│   └── src/                # Individual .ts scripts, run via `pnpm --filter @workspace/scripts run <script>`
-├── pnpm-workspace.yaml     # pnpm workspace (artifacts/*, lib/*, lib/integrations/*, scripts)
-├── tsconfig.base.json      # Shared TS options (composite, bundler resolution, es2022)
-├── tsconfig.json           # Root TS project references
-└── package.json            # Root package with hoisted devDeps
+workspace/
+│
+├── artifacts/
+│   │
+│   ├── livogreen/                         ← Frontend Website (React + Vite)
+│   │   ├── index.html                     ← HTML entry point
+│   │   ├── vite.config.ts                 ← Vite build config (@assets alias, BASE_URL)
+│   │   ├── package.json                   ← Frontend dependencies
+│   │   │
+│   │   └── src/
+│   │       ├── main.tsx                   ← App entry point (mounts React into index.html)
+│   │       ├── App.tsx                    ← Root component: URL router + global providers
+│   │       ├── index.css                  ← Global styles (Tailwind + brand colors)
+│   │       │
+│   │       ├── pages/                     ← One file per page/route
+│   │       │   ├── HomePage.tsx           ← Main landing page (hero + sections)
+│   │       │   ├── ProductsPage.tsx       ← All products with category filter & search
+│   │       │   ├── ProductDetailPage.tsx  ← Single product detail with reviews
+│   │       │   ├── CheckoutPage.tsx       ← 3-step checkout (shipping, payment, review)
+│   │       │   ├── ContactPage.tsx        ← Contact form + store info
+│   │       │   └── not-found.tsx          ← 404 error page
+│   │       │
+│   │       ├── components/
+│   │       │   ├── layout/
+│   │       │   │   ├── Navbar.tsx         ← Sticky header with logo, nav links, cart icon
+│   │       │   │   └── Footer.tsx         ← 4-column footer (brand, links, categories, contact)
+│   │       │   │
+│   │       │   ├── home/
+│   │       │   │   └── HeroSlider.tsx     ← Auto-playing image carousel (5 slides)
+│   │       │   │
+│   │       │   ├── shop/
+│   │       │   │   ├── ProductCard.tsx    ← Product card with price, rating, Add/Buy buttons
+│   │       │   │   └── CartDrawer.tsx     ← Sliding cart panel (right side)
+│   │       │   │
+│   │       │   └── ui/                    ← shadcn/ui components (Button, Input, Dialog, etc.)
+│   │       │
+│   │       ├── context/
+│   │       │   └── CartContext.tsx        ← Global shopping cart state (localStorage persisted)
+│   │       │
+│   │       ├── data/
+│   │       │   └── products.ts            ← ALL product data (20 products, prices, images, sizes)
+│   │       │
+│   │       ├── hooks/
+│   │       │   ├── use-toast.ts           ← Toast notification system
+│   │       │   └── use-mobile.tsx         ← Mobile screen detection hook
+│   │       │
+│   │       └── lib/
+│   │           └── utils.ts               ← cn() helper for combining Tailwind classes
+│   │
+│   └── api-server/                        ← Backend API Server (Express)
+│       ├── package.json                   ← Backend dependencies (includes nodemailer)
+│       ├── build.mjs                      ← esbuild production bundler config
+│       │
+│       └── src/
+│           ├── index.ts                   ← Server entry point (reads PORT, starts Express)
+│           ├── app.ts                     ← Express app setup (CORS, JSON parsing, routes)
+│           │
+│           ├── routes/
+│           │   ├── index.ts               ← Registers all route modules
+│           │   ├── health.ts              ← GET /api/health (health check)
+│           │   └── orders.ts              ← POST /api/orders (place order + send email)
+│           │                                 GET  /api/orders (list all saved orders)
+│           │
+│           └── lib/
+│               ├── logger.ts              ← Pino structured logger setup
+│               ├── emailService.ts        ← Nodemailer: sends order email to store owner
+│               └── orderStore.ts          ← Saves orders to data/orders.json file
+│
+├── lib/                                   ← Shared libraries
+│   ├── api-spec/                          ← OpenAPI spec + Orval codegen config
+│   ├── api-client-react/                  ← Generated React Query hooks + fetch client
+│   ├── api-zod/                           ← Generated Zod schemas from OpenAPI
+│   └── db/                               ← Drizzle ORM schema + PostgreSQL connection
+│
+├── attached_assets/                       ← All product and hero images (PNG files)
+│   ├── hero-moringa.png                   ← Hero slide 1
+│   ├── hero-seeds.png                     ← Hero slide 2
+│   ├── hero-chips.png                     ← Hero slide 3
+│   ├── hero-kurkure.png                   ← Hero slide 4
+│   ├── hero-lifestyle.png                 ← Hero slide 5
+│   ├── product-moringa.png
+│   ├── product-makhana.png
+│   ├── product-choco-bar.png
+│   ├── dehy-dragon-fruit.png              ← Dehydrated Fruit Snacks (AI generated)
+│   ├── dehy-mango.png
+│   ├── dehy-kiwi.png
+│   ├── dehy-pineapple.png
+│   └── dehy-apple-cinnamon.png
+│
+├── scripts/                               ← Utility scripts
+├── pnpm-workspace.yaml                    ← pnpm workspace config
+├── tsconfig.base.json                     ← Shared TypeScript config
+└── replit.md                              ← This file (project documentation)
 ```
 
-## TypeScript & Composite Projects
+---
 
-Every package extends `tsconfig.base.json` which sets `composite: true`. The root `tsconfig.json` lists all packages as project references. This means:
+## Product Categories (20 products total)
 
-- **Always typecheck from the root** — run `pnpm run typecheck` (which runs `tsc --build --emitDeclarationOnly`). This builds the full dependency graph so that cross-package imports resolve correctly. Running `tsc` inside a single package will fail if its dependencies haven't been built yet.
-- **`emitDeclarationOnly`** — we only emit `.d.ts` files during typecheck; actual JS bundling is handled by esbuild/tsx/vite...etc, not `tsc`.
-- **Project references** — when package A depends on package B, A's `tsconfig.json` must list B in its `references` array. `tsc --build` uses this to determine build order and skip up-to-date packages.
+| Category | Count | Key Products |
+|---|---|---|
+| Moringa Powders | 5 | Moringa Powder, Flavored Moringa, Protein Blend |
+| Healthy Snacks | 4 | Moringa Chips, Moringa Kurkure, Makhana |
+| Other Supplements | 3 | Ashwagandha, Giloy, Triphala |
+| Seeds | 3 | Mixed Seeds, Flax Seeds, Chia Seeds |
+| Healthy Treats | 2 | Moringa Chocolate Bar, Moringa Energy Balls |
+| Dehydrated Fruit Snacks | 5 | Dragon Fruit, Mango, Kiwi, Pineapple, Apple Cinnamon |
 
-## Root Scripts
+All product data is in: `artifacts/livogreen/src/data/products.ts`
 
-- `pnpm run build` — runs `typecheck` first, then recursively runs `build` in all packages that define it
-- `pnpm run typecheck` — runs `tsc --build --emitDeclarationOnly` using project references
+---
 
-## Packages
+## Backend API Endpoints
 
-### `artifacts/api-server` (`@workspace/api-server`)
+| Method | Path | Description |
+|---|---|---|
+| `GET` | `/api/health` | Health check — returns 200 OK |
+| `POST` | `/api/orders` | Place an order → saves to JSON + sends email |
+| `GET` | `/api/orders` | List all saved orders |
 
-Express 5 API server. Routes live in `src/routes/` and use `@workspace/api-zod` for request and response validation and `@workspace/db` for persistence.
+Orders are stored in: `artifacts/api-server/data/orders.json`
 
-- Entry: `src/index.ts` — reads `PORT`, starts Express
-- App setup: `src/app.ts` — mounts CORS, JSON/urlencoded parsing, routes at `/api`
-- Routes: `src/routes/index.ts` mounts sub-routers; `src/routes/health.ts` exposes `GET /health` (full path: `/api/health`)
-- Depends on: `@workspace/db`, `@workspace/api-zod`
-- `pnpm --filter @workspace/api-server run dev` — run the dev server
-- `pnpm --filter @workspace/api-server run build` — production esbuild bundle (`dist/index.cjs`)
-- Build bundles an allowlist of deps (express, cors, pg, drizzle-orm, zod, etc.) and externalizes the rest
+---
 
-### `lib/db` (`@workspace/db`)
+## Email Notification Setup
 
-Database layer using Drizzle ORM with PostgreSQL. Exports a Drizzle client instance and schema models.
+When a customer places an order, the backend automatically sends a full order summary
+email to **bharatsingh.1232365@gmail.com** using Nodemailer + Gmail SMTP.
 
-- `src/index.ts` — creates a `Pool` + Drizzle instance, exports schema
-- `src/schema/index.ts` — barrel re-export of all models
-- `src/schema/<modelname>.ts` — table definitions with `drizzle-zod` insert schemas (no models definitions exist right now)
-- `drizzle.config.ts` — Drizzle Kit config (requires `DATABASE_URL`, automatically provided by Replit)
-- Exports: `.` (pool, db, schema), `./schema` (schema only)
+Required secrets (set in Replit Secrets):
+- `EMAIL_USER` — The Gmail address that sends the emails (e.g. livogreen@gmail.com)
+- `EMAIL_PASS` — Gmail App Password (generate at myaccount.google.com/apppasswords)
 
-Production migrations are handled by Replit when publishing. In development, we just use `pnpm --filter @workspace/db run push`, and we fallback to `pnpm --filter @workspace/db run push-force`.
+Email code: `artifacts/api-server/src/lib/emailService.ts`
 
-### `lib/api-spec` (`@workspace/api-spec`)
+---
 
-Owns the OpenAPI 3.1 spec (`openapi.yaml`) and the Orval config (`orval.config.ts`). Running codegen produces output into two sibling packages:
+## Key Technical Details
 
-1. `lib/api-client-react/src/generated/` — React Query hooks + fetch client
-2. `lib/api-zod/src/generated/` — Zod schemas
+- **Frontend URL routing**: wouter library (not React Router)
+- **Cart state**: React Context + localStorage persistence
+- **Animations**: Framer Motion
+- **Hero Carousel**: embla-carousel-react (auto-advances every 4s)
+- **Styling**: Tailwind CSS v4 + shadcn/ui components
+- **Brand font**: Poppins (Google Fonts)
+- **Image imports**: Via `@assets/` Vite alias → `attached_assets/` folder
+- **State/City dropdowns**: Searchable, with 30+ Indian states and their major cities
+- **PIN Code validation**: 6-digit only, real-time validation
 
-Run codegen: `pnpm --filter @workspace/api-spec run codegen`
+---
 
-### `lib/api-zod` (`@workspace/api-zod`)
+## Environment Variables & Secrets
 
-Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used by `api-server` for response validation.
+| Key | Type | Purpose |
+|---|---|---|
+| `EMAIL_USER` | Secret | Gmail sender address for order emails |
+| `EMAIL_PASS` | Secret | Gmail App Password for SMTP auth |
+| `SESSION_SECRET` | Secret | Express session signing key |
+| `DATABASE_URL` | Runtime | PostgreSQL connection (Replit managed) |
+| `PORT` | Runtime | Port for each service (Replit managed) |
 
-### `lib/api-client-react` (`@workspace/api-client-react`)
+---
 
-Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
+## How to Add a New Product
 
-### `scripts` (`@workspace/scripts`)
+1. Open `artifacts/livogreen/src/data/products.ts`
+2. Copy an existing product object
+3. Assign a new unique `id` (next number in sequence)
+4. Set the `category` to one of the 6 valid categories
+5. Add the product image to `attached_assets/` and import it at the top of the file
+6. Save — the product appears automatically on the Products page and is filterable
 
-Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.
+## How to Add a New Page
+
+1. Create a new file in `artifacts/livogreen/src/pages/MyNewPage.tsx`
+2. Add a comment at the top explaining what the page does
+3. Export a named function component from it
+4. Register the route in `artifacts/livogreen/src/App.tsx`

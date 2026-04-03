@@ -1,0 +1,47 @@
+[
+  {
+    "orderId": "LG-847093",
+    "orderDate": "4 April 2026 at 12:06 am",
+    "customerName": "Test User",
+    "customerEmail": "test@example.com",
+    "customerPhone": "+91 9876543210",
+    "address": "123 Green Street, Sector 4",
+    "city": "Ghaziabad",
+    "state": "Uttar Pradesh",
+    "pincode": "201102",
+    "paymentMethod": "Cash on Delivery",
+    "items": [
+      {
+        "name": "Moringa Powder",
+        "quantity": 2,
+        "price": 299,
+        "size": "250g"
+      }
+    ],
+    "total": 598,
+    "savedAt": "2026-04-03T18:36:35.037Z",
+    "emailSent": true
+  },
+  {
+    "orderId": "LG-120091",
+    "orderDate": "4 April 2026 at 12:06 am",
+    "customerName": "Test",
+    "customerEmail": "t@t.com",
+    "customerPhone": "9999999999",
+    "address": "A",
+    "city": "Delhi",
+    "state": "Delhi",
+    "pincode": "110001",
+    "paymentMethod": "UPI",
+    "items": [
+      {
+        "name": "Moringa",
+        "quantity": 1,
+        "price": 299
+      }
+    ],
+    "total": 299,
+    "savedAt": "2026-04-03T18:36:35.665Z",
+    "emailSent": true
+  }
+]
