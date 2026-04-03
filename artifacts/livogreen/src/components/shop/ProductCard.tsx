@@ -90,9 +90,12 @@ export function ProductCard({ product }: ProductCardProps) {
           </div>
         </div>
         
-        <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
           <span className="text-xl font-bold text-primary">₹{product.basePrice}</span>
-          <span className="text-xs text-muted-foreground line-through">₹{Math.round(product.basePrice * 1.3)}</span>
+          <span className="text-sm text-muted-foreground line-through">₹{Math.round(product.basePrice * 1.3)}</span>
+          <span className="text-xs font-semibold text-green-600 bg-green-50 px-1.5 py-0.5 rounded">
+            {Math.round(((product.basePrice * 1.3 - product.basePrice) / (product.basePrice * 1.3)) * 100)}% off
+          </span>
         </div>
         
         <div className="grid grid-cols-2 gap-2 pt-2">

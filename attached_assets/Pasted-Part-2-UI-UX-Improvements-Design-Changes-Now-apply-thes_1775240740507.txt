@@ -1,0 +1,23 @@
+Part 2: UI/UX Improvements & Design Changes
+
+Now, apply these specific changes to the user interface, referencing the provided images for context:
+
+Homepage Slider (image_1.png): Reduce the 'white fade' (overlay brightness) on the homepage slider. The current overlay is too bright, making the text 'Jeeo Healthy, Jeeo Happy' hard to read. Adjust the background mask to be less aggressive so the text pops out clearly.
+
+Header Optimization (image_1.png): In the top navigation bar, significantly increase the size of the 'Livogreen' logo, all navigation headings (Home, All Products, Contact Us), and the shopping cart icon.
+
+Shopping Cart Pop-up: When a user opens the website or adds a product, show a brief, informative tooltip or notification pop-up over the shopping cart icon confirming that an item has been added.
+
+Product Card Price Display (image_2.png): Change the price display format on the product cards to a clean, standard layout. Show the Current Price and the Original Price together (e.g., '₹299 / ₹389'). Crucially, the Original Price (₹389) must be struck through (with a line through it) to emphasize the discount.
+
+Checkout Form Fields (image_3.png): Implement interactive dropdowns with a search filter for the 'State' and 'City' input fields in the shipping form. Selecting a State must filter relevant Cities. Implement auto-populating or validation for the 'PIN Code' field.
+
+Overall Typography: Increase the default font size of all body text and heading text across the entire website. The current text is too small and hard to read.
+
+Part 3: Functional Requirements
+
+Email Order Notifications: Configure the order confirmation system to send a copy of every order summary (order number, product list, total price, customer details) to my official email address: bharatsingh.1232365@gmail.com. Ensure this happens immediately after a successful checkout.
+
+Part 4: Final Output
+
+Generate the complete, reorganized file structure and the updated code for all frontend and backend parts, with all design changes applied. Verify the functionality of the price strikethrough and the email order notifications.

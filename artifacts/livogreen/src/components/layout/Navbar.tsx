@@ -63,7 +63,7 @@ export function Navbar() {
           </Sheet>
 
           <Link href="/" className="flex items-center gap-2">
-            <span className="text-2xl font-bold text-primary tracking-tight">🌿 Livogreen</span>
+            <span className="text-3xl font-extrabold text-primary tracking-tight">🌿 Livogreen</span>
           </Link>
         </div>
 
@@ -72,7 +72,7 @@ export function Navbar() {
             <Link 
               key={link.name} 
               href={link.path}
-              className="text-sm font-medium text-foreground/80 hover:text-primary transition-colors"
+              className="text-base font-semibold text-foreground/80 hover:text-primary transition-colors"
             >
               {link.name}
             </Link>
@@ -80,22 +80,22 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-4">
-          <div className="hidden lg:flex relative w-64">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+          <div className="hidden lg:flex relative w-72">
+            <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <form action="/products" className="w-full">
               <Input 
                 name="q"
                 type="search" 
                 placeholder="Search products..." 
-                className="w-full pl-9 rounded-full bg-muted/50 border-none focus-visible:ring-primary/30"
+                className="w-full pl-9 h-10 rounded-full bg-muted/50 border-none focus-visible:ring-primary/30 text-sm"
               />
             </form>
           </div>
 
-          <Button variant="ghost" size="icon" onClick={() => setIsCartOpen(true)} className="relative">
-            <ShoppingCart className="h-6 w-6 text-foreground" />
+          <Button variant="ghost" size="icon" onClick={() => setIsCartOpen(true)} className="relative w-11 h-11">
+            <ShoppingCart className="h-7 w-7 text-foreground" />
             {itemCount > 0 && (
-              <span className="absolute top-0 right-0 h-4 w-4 rounded-full bg-primary text-[10px] font-bold text-primary-foreground flex items-center justify-center -mt-1 -mr-1">
+              <span className="absolute top-0.5 right-0.5 h-5 w-5 rounded-full bg-primary text-[11px] font-bold text-primary-foreground flex items-center justify-center">
                 {itemCount}
               </span>
             )}

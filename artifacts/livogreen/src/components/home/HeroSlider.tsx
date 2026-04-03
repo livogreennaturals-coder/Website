@@ -102,9 +102,9 @@ export function HeroSlider() {
               <img 
                 src={slide.image} 
                 alt={slide.headline} 
-                className="w-full h-full object-cover brightness-[0.6] sm:brightness-[0.7]" 
+                className="w-full h-full object-cover brightness-[0.75] sm:brightness-[0.85]" 
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/50 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/25 to-transparent" />
             </div>
             
             <div className="container mx-auto px-4 h-full flex flex-col justify-center relative z-10">
