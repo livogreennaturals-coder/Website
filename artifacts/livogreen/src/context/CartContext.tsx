@@ -1,3 +1,24 @@
+/**
+ * context/CartContext.tsx — Global Shopping Cart State
+ *
+ * Manages the shopping cart for the entire app using React Context.
+ * The cart is saved to the browser's localStorage so items persist
+ * even when the user refreshes the page or closes the tab.
+ *
+ * Provides these values and functions to all components:
+ *   items          → Array of all current cart items
+ *   addItem()      → Add a product (or increase quantity if same size/flavor)
+ *   removeItem()   → Remove a product from the cart by its id
+ *   updateQuantity() → Change the quantity of an existing cart item
+ *   clearCart()    → Empty the entire cart (called after checkout)
+ *   total          → Total price (₹) of all items in the cart
+ *   itemCount      → Total number of individual items in the cart
+ *   isCartOpen     → Whether the cart drawer panel is currently visible
+ *   setIsCartOpen  → Open or close the cart drawer panel
+ *
+ * Usage in any component:
+ *   const { addItem, total, itemCount } = useCart();
+ */
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { toast } from "@/hooks/use-toast";
 

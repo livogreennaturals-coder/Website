@@ -1,3 +1,20 @@
+/**
+ * components/home/HeroSlider.tsx — Homepage Hero Image Slider
+ *
+ * The large full-width image carousel at the very top of the homepage.
+ * Automatically advances every 4 seconds, and the user can also click
+ * the left/right arrows or the dot indicators to navigate manually.
+ *
+ * Each slide has:
+ *   - A full-width background image (imported from attached_assets/)
+ *   - A bold headline and subheadline with fade-in animation
+ *   - A "Buy Now" button that links to a relevant product category
+ *
+ * To add or edit slides, update the `slides` array in this file.
+ * Slide images are stored in the attached_assets/ folder at the project root.
+ *
+ * Uses the `embla-carousel-react` library for smooth touch/swipe support.
+ */
 import useEmblaCarousel from 'embla-carousel-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';

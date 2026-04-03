@@ -1,3 +1,22 @@
+/**
+ * pages/HomePage.tsx — Main Landing Page
+ *
+ * The homepage users see when they visit the root URL (/).
+ * Built as a series of full-width marketing sections:
+ *
+ *   Section 1: HeroSlider         → Auto-playing image carousel with Buy Now CTAs
+ *   Section 2: Why Livogreen      → 4 trust/benefit cards (Natural, No Sugar, etc.)
+ *   Section 3: Moringa Spotlight  → Feature callout for the Moringa product range
+ *   Section 4: Moringa Snacks     → Side-by-side Chips & Ashwagandha product cards
+ *   Section 5: Dehydrated Fruits  → Horizontal scroll slider for the new fruit category
+ *   Section 6: Target Audience    → Cards showing who benefits (Kids, Gym, Office, etc.)
+ *   Section 7: Featured Products  → Grid of top-rated products using ProductCard
+ *   Section 8: Testimonials       → Hardcoded customer review quotes for marketing
+ *   Section 9: Brand Promise      → Final full-width CTA banner
+ *
+ * All product data is pulled from data/products.ts.
+ * The dehydrated fruit slider uses the CartContext to add items directly.
+ */
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { products } from "@/data/products";
 import { ProductCard } from "@/components/shop/ProductCard";

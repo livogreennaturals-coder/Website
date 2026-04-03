@@ -1,3 +1,17 @@
+/**
+ * components/layout/Navbar.tsx — Top Navigation Bar
+ *
+ * The sticky header that appears at the top of every page on the website.
+ * Includes:
+ *   - Livogreen logo/brand name (links to homepage)
+ *   - Desktop navigation links: Home, All Products, Contact Us
+ *   - Search bar (desktop only, navigates to /products?q=...)
+ *   - Cart icon button with live item count badge
+ *   - Mobile hamburger menu (slides in from the left)
+ *
+ * The cart icon opens the CartDrawer slide-in panel.
+ * The item count badge updates automatically when products are added/removed.
+ */
 import { Link } from "wouter";
 import { useCart } from "@/context/CartContext";
 import { ShoppingCart, Menu, Search, X } from "lucide-react";

@@ -1,3 +1,24 @@
+/**
+ * data/products.ts — Complete Product Catalog
+ *
+ * This is the single source of truth for ALL Livogreen products.
+ * Every product's name, price, images, sizes, description, benefits,
+ * category, and reviews are defined here.
+ *
+ * To add a new product: copy an existing product object, give it a
+ * unique `id`, fill in the details, and add it to the `products` array.
+ *
+ * Product Categories available:
+ *   - "Moringa Powders"       → Moringa-based health powders
+ *   - "Healthy Snacks"        → Chips, kurkure, makhana
+ *   - "Other Supplements"     → Ashwagandha, herbal supplements
+ *   - "Seeds"                 → Mixed seeds, roasted seeds
+ *   - "Healthy Treats"        → Chocolates and sweet treats
+ *   - "Dehydrated Fruit Snacks" → Zero-sugar dried fruit snacks
+ *
+ * Each product has `sizes` (100g/250g/500g with individual prices)
+ * so customers can choose the pack size on the product detail page.
+ */
 import heroMoringa from "@assets/hero-moringa.png";
 import heroSeeds from "@assets/hero-seeds.png";
 import heroChips from "@assets/hero-chips.png";

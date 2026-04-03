@@ -1,3 +1,12 @@
+/**
+ * pages/not-found.tsx — 404 Not Found Page
+ *
+ * Shown automatically when a user navigates to a URL that doesn't
+ * match any defined route in App.tsx. For example: /xyz or /product/999
+ *
+ * Displays a simple error card with a message explaining the page
+ * was not found.
+ */
 import { Card, CardContent } from "@/components/ui/card";
 import { AlertCircle } from "lucide-react";
 

@@ -1,3 +1,18 @@
+/**
+ * hooks/use-toast.ts — Toast Notification System
+ *
+ * Provides the `toast()` function used across the app to show brief
+ * pop-up notification messages (e.g. "Added to Cart", "Order Placed!").
+ *
+ * Toast notifications appear in the bottom corner of the screen and
+ * disappear automatically after a short delay.
+ *
+ * Usage anywhere in the app:
+ *   import { toast } from "@/hooks/use-toast";
+ *   toast({ title: "Success!", description: "Item added to your cart." });
+ *
+ * The toast messages are rendered by the <Toaster /> component in App.tsx.
+ */
 import * as React from "react"
 
 import type {

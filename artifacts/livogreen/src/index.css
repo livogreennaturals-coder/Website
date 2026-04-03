@@ -1,5 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
 @import "tailwindcss";
+/**
+ * index.css — Global Styles
+ *
+ * This file is the main stylesheet for the entire Livogreen website.
+ * It imports Tailwind CSS and defines:
+ *   - CSS custom properties (design tokens) for colors, fonts, border radius, etc.
+ *   - The :root theme values used by Tailwind and shadcn/ui components
+ *   - A .dark class for dark mode overrides (not actively used in this site)
+ *
+ * Colors are defined as HSL values and referenced as CSS variables throughout.
+ * The primary brand color is green (~#2E7D32), configured under --primary.
+ *
+ * You generally do NOT need to edit this file unless you want to change
+ * the brand color scheme. To update text or layout styles, use Tailwind
+ * classes directly in the component files.
+ */
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
 

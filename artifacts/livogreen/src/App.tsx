@@ -1,3 +1,19 @@
+/**
+ * App.tsx — Root Application Component & Page Router
+ *
+ * This is the top-level component that:
+ *   1. Sets up the URL router — maps each URL path to a page component
+ *   2. Wraps the app with global providers (Cart state, Tooltips, Query client)
+ *   3. Renders the Navbar at the top and Footer at the bottom on every page
+ *
+ * URL Routes defined here:
+ *   /               → HomePage       (main landing page)
+ *   /products        → ProductsPage   (product catalog with filters)
+ *   /product/:id     → ProductDetailPage (single product detail)
+ *   /contact         → ContactPage    (contact form & store info)
+ *   /checkout        → CheckoutPage   (multi-step checkout flow)
+ *   (anything else)  → NotFound       (404 error page)
+ */
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";

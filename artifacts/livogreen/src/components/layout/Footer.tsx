@@ -1,3 +1,15 @@
+/**
+ * components/layout/Footer.tsx — Site Footer
+ *
+ * The footer shown at the bottom of every page.
+ * Divided into 4 columns:
+ *   1. Brand column  → Livogreen logo and tagline
+ *   2. Quick Links   → Home, All Products, Contact Us
+ *   3. Categories    → Links to filtered product pages
+ *   4. Contact Info  → Email, phone number, and address
+ *
+ * To update contact details (email, phone, address), edit this file.
+ */
 import { Link } from "wouter";
 
 export function Footer() {

@@ -1,3 +1,22 @@
+/**
+ * pages/CheckoutPage.tsx — Multi-Step Checkout Flow (/checkout)
+ *
+ * Walks the customer through placing an order in 3 clear steps:
+ *
+ *   Step 1: Delivery Details
+ *     → Customer fills in their name, email, phone, address, city, pincode
+ *
+ *   Step 2: Payment Method
+ *     → Customer chooses between UPI, Credit/Debit Card, or Cash on Delivery
+ *
+ *   Step 3: Order Confirmed
+ *     → Thank-you screen shown after the order is placed
+ *     → Cart is cleared automatically
+ *
+ * The current cart items and total are pulled from CartContext.
+ * Note: This is a frontend demo — no actual payment gateway is integrated.
+ * Orders are not submitted to a server; the confirmation screen is for UI purposes.
+ */
 import { useState } from "react";
 import { useCart } from "@/context/CartContext";
 import { Button } from "@/components/ui/button";

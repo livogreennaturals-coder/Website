@@ -1,3 +1,16 @@
+/**
+ * hooks/use-mobile.tsx — Mobile Screen Detection Hook
+ *
+ * A custom React hook that returns `true` when the user's screen
+ * is narrower than 768px (i.e. a phone or small tablet), and
+ * `false` on larger screens like tablets and desktops.
+ *
+ * Used by components that need to adapt their layout for mobile,
+ * for example showing a hamburger menu instead of full navigation.
+ *
+ * Usage:
+ *   const isMobile = useIsMobile();
+ */
 import * as React from "react"
 
 const MOBILE_BREAKPOINT = 768

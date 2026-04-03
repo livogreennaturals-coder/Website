@@ -1,3 +1,21 @@
+/**
+ * pages/ProductsPage.tsx — All Products Listing Page (/products)
+ *
+ * Displays the full product catalog in a 3-column responsive grid.
+ * Supports two ways to filter/find products:
+ *
+ *   1. Category filter (left sidebar) — click a category to show only those products
+ *      Categories: All, Moringa Powders, Healthy Snacks, Other Supplements,
+ *                  Seeds, Healthy Treats, Dehydrated Fruit Snacks
+ *
+ *   2. Search bar — type a product name to filter in real-time
+ *
+ * The active category is also read from the URL query string (?category=Seeds)
+ * so that links from the homepage and footer navigate directly to a filtered view.
+ *
+ * Each product is rendered using the ProductCard component.
+ * All product data comes from data/products.ts.
+ */
 import { useState, useMemo } from "react";
 import { useLocation } from "wouter";
 import { products } from "@/data/products";

@@ -1,3 +1,20 @@
+/**
+ * components/shop/CartDrawer.tsx — Sliding Cart Panel
+ *
+ * A side drawer that slides in from the right when the user clicks
+ * the cart icon in the Navbar. Shows the current contents of the cart.
+ *
+ * Features:
+ *   - Lists every cart item with its image, name, size, and price
+ *   - Quantity increase/decrease buttons (- and +) for each item
+ *   - Trash icon to remove an item completely
+ *   - Subtotal displayed at the bottom
+ *   - "Proceed to Checkout" button that navigates to /checkout
+ *   - Empty state with a "Start Shopping" link when cart is empty
+ *
+ * The cart data comes from CartContext (context/CartContext.tsx).
+ * The drawer is opened/closed via the `isCartOpen` state in CartContext.
+ */
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetFooter } from "@/components/ui/sheet";
 import { useCart } from "@/context/CartContext";
 import { Button } from "@/components/ui/button";

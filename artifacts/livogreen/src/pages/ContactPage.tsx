@@ -1,3 +1,20 @@
+/**
+ * pages/ContactPage.tsx — Contact Us Page (/contact)
+ *
+ * Displays Livogreen's contact information and an enquiry form.
+ *
+ * Contact details shown:
+ *   Email   : livogreen@gmail.com
+ *   Phone   : +91 9952879388
+ *   Address : Vikas Kunj, Loni, Ghaziabad, 201102
+ *
+ * The enquiry form collects: Name, Email, and Message.
+ * On submission, a success toast notification is shown.
+ * Note: The form is frontend-only and does not send emails to a server.
+ * To enable actual email sending, an email service (e.g. EmailJS) must be added.
+ *
+ * To update contact details, edit the values directly in this file.
+ */
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";

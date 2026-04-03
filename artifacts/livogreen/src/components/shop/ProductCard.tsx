@@ -1,3 +1,20 @@
+/**
+ * components/shop/ProductCard.tsx — Individual Product Card
+ *
+ * A reusable card component that displays a single product in a grid.
+ * Used on the ProductsPage and the Featured Products section of the HomePage.
+ *
+ * Each card shows:
+ *   - Product image (clicking navigates to the product detail page)
+ *   - Category badge (top-left corner of the image)
+ *   - Product name and star rating
+ *   - Base price and a calculated "original" price (shown as strikethrough)
+ *   - "Add to Cart" button → adds the product with default size, keeps the user on the page
+ *   - "Buy Now" button     → adds the product and immediately navigates to checkout
+ *
+ * Props:
+ *   product → A single Product object from data/products.ts
+ */
 import { Product } from "@/data/products";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";

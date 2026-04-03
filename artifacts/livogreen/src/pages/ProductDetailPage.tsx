@@ -1,3 +1,22 @@
+/**
+ * pages/ProductDetailPage.tsx — Single Product Detail Page (/product/:id)
+ *
+ * Displays the full details of one product when a customer clicks on it.
+ * The `:id` in the URL maps to the product's `id` from data/products.ts.
+ *
+ * Page sections:
+ *   - Product image (large)
+ *   - Product name, category badge, and star rating
+ *   - Price — updates live when the customer selects a different size
+ *   - Size selector buttons (100g / 250g / 500g)
+ *   - Quantity selector (+ and − buttons)
+ *   - "Add to Cart" and "Buy Now" action buttons
+ *   - Description and Benefits tab section
+ *   - Customer Reviews section with a "Write a Review" form
+ *     (reviews are stored in local component state — not persisted to a server)
+ *
+ * If a product ID in the URL doesn't match any product, a Not Found message is shown.
+ */
 import { useState } from "react";
 import { useRoute, useLocation } from "wouter";
 import { getProductById } from "@/data/products";
