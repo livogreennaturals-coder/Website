@@ -5,35 +5,78 @@
  * Includes:
  *   - Livogreen logo/brand name (links to homepage)
  *   - Desktop navigation links: Home, All Products, Contact Us
- *   - Search bar (desktop only, navigates to /products?q=...)
+ *   - Smart search bar with live Amazon-style dropdown suggestions
  *   - Cart icon button with live item count badge
  *   - Mobile hamburger menu (slides in from the left)
  *
- * The cart icon opens the CartDrawer slide-in panel.
- * The item count badge updates automatically when products are added/removed.
- *
- * Nav links, search bar, and cart icon are all ~20% larger than default
- * with semi-bold font weights for clear visibility.
+ * Search: As the user types, suggestions filter in real-time from the full
+ * product catalog. Clicking a suggestion navigates to that product's page.
+ * Pressing Enter navigates to the full search results page.
  */
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { useCart } from "@/context/CartContext";
-import { ShoppingCart, Menu, Search } from "lucide-react";
-import { useState, useRef } from "react";
+import { ShoppingCart, Menu, Search, X } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetHeader } from "@/components/ui/sheet";
 import { CartDrawer } from "@/components/shop/CartDrawer";
-import { Input } from "@/components/ui/input";
+import { products } from "@/data/products";
 
 export function Navbar() {
   const { itemCount, isCartOpen, setIsCartOpen } = useCart();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const cartButtonRef = useRef<HTMLButtonElement>(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const [, navigate] = useLocation();
 
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "All Products", path: "/products" },
     { name: "Contact Us", path: "/contact" },
   ];
+
+  // Filter products that start with or contain the search term
+  const suggestions = searchTerm.trim().length > 0
+    ? products
+        .filter(p => p.name.toLowerCase().includes(searchTerm.toLowerCase()))
+        .slice(0, 6)
+    : [];
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  function handleSearchSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (searchTerm.trim()) {
+      setIsDropdownOpen(false);
+      navigate(`/products?q=${encodeURIComponent(searchTerm.trim())}`);
+    }
+  }
+
+  function handleSuggestionClick(productId: number) {
+    setSearchTerm("");
+    setIsDropdownOpen(false);
+    navigate(`/product/${productId}`);
+  }
+
+  function handleSearchChange(e: React.ChangeEvent<HTMLInputElement>) {
+    setSearchTerm(e.target.value);
+    setIsDropdownOpen(true);
+  }
+
+  function handleClear() {
+    setSearchTerm("");
+    setIsDropdownOpen(false);
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -86,22 +129,88 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Right: search + cart */}
+        {/* Right: smart search + cart */}
         <div className="flex items-center gap-5">
-          <div className="hidden lg:flex relative w-80">
-            <Search className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground" />
-            <form action="/products" className="w-full">
-              <Input
-                name="q"
-                type="search"
-                placeholder="Search products..."
-                className="w-full pl-10 h-12 rounded-full bg-muted/50 border-none focus-visible:ring-primary/30 text-base font-medium"
-              />
+          {/* Desktop smart search */}
+          <div className="hidden lg:block relative w-80" ref={searchRef}>
+            <form onSubmit={handleSearchSubmit}>
+              <div className="relative">
+                <Search className="absolute left-3 top-3.5 h-5 w-5 text-muted-foreground pointer-events-none" />
+                <input
+                  type="text"
+                  placeholder="Search products..."
+                  value={searchTerm}
+                  onChange={handleSearchChange}
+                  onFocus={() => searchTerm.trim() && setIsDropdownOpen(true)}
+                  className="w-full h-12 pl-10 pr-9 rounded-full bg-muted/50 border border-transparent focus:border-primary/30 focus:outline-none text-base font-medium transition-colors"
+                  autoComplete="off"
+                />
+                {searchTerm && (
+                  <button
+                    type="button"
+                    onClick={handleClear}
+                    className="absolute right-3 top-3.5 text-muted-foreground hover:text-foreground transition-colors"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                )}
+              </div>
             </form>
+
+            {/* Dropdown suggestions */}
+            {isDropdownOpen && suggestions.length > 0 && (
+              <div className="absolute top-full left-0 right-0 mt-1 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden z-50">
+                <p className="text-[11px] font-semibold text-gray-400 uppercase tracking-wider px-4 pt-3 pb-1">
+                  Suggestions
+                </p>
+                <ul>
+                  {suggestions.map((product) => (
+                    <li key={product.id}>
+                      <button
+                        type="button"
+                        onClick={() => handleSuggestionClick(product.id)}
+                        className="w-full flex items-center gap-3 px-4 py-3 hover:bg-green-50 transition-colors text-left group"
+                      >
+                        <div className="w-9 h-9 rounded-lg overflow-hidden flex-shrink-0 bg-gray-100">
+                          <img
+                            src={product.image}
+                            alt={product.name}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-semibold text-gray-800 truncate group-hover:text-primary">
+                            {product.name}
+                          </p>
+                          <p className="text-xs text-gray-400">{product.category}</p>
+                        </div>
+                        <span className="text-sm font-bold text-primary flex-shrink-0">
+                          ₹{product.basePrice}
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <button
+                  type="button"
+                  onClick={handleSearchSubmit as unknown as React.MouseEventHandler}
+                  className="w-full text-sm text-primary font-semibold py-3 border-t border-gray-100 hover:bg-green-50 transition-colors"
+                >
+                  See all results for "{searchTerm}" →
+                </button>
+              </div>
+            )}
+
+            {/* No results message */}
+            {isDropdownOpen && searchTerm.trim().length > 0 && suggestions.length === 0 && (
+              <div className="absolute top-full left-0 right-0 mt-1 bg-white rounded-2xl shadow-xl border border-gray-100 px-4 py-5 text-center z-50">
+                <p className="text-sm text-gray-500">No products found for "<strong>{searchTerm}</strong>"</p>
+              </div>
+            )}
           </div>
 
+          {/* Cart icon */}
           <Button
-            ref={cartButtonRef}
             id="cart-icon-button"
             variant="ghost"
             size="icon"
