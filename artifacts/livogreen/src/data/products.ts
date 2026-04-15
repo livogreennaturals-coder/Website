@@ -37,6 +37,9 @@ import dehyMango from "@assets/dehy-mango.png";
 import dehyKiwi from "@assets/dehy-kiwi.png";
 import dehyPineapple from "@assets/dehy-pineapple.png";
 import dehyAppleCinnamon from "@assets/dehy-apple-cinnamon.png";
+import productNeemPowder from "@assets/product-neem-powder.png";
+import productAmlaPowder from "@assets/product-amla-powder.png";
+import productMahuaPowder from "@assets/product-mahua-powder.png";
 
 export interface Review {
   id: number;
@@ -323,6 +326,42 @@ export const products: Product[] = [
     description: "Thinly sliced apple chips with red skin edges, dusted with a warm hint of cinnamon. The ultimate gym and fitness snack — light, crispy, naturally sweet, and loaded with fiber and antioxidants.",
     benefits: ["Gym & fitness friendly", "High in fiber", "Zero added sugar", "Slow-dried to lock in nutrients", "No preservatives"],
     sizes: [{ label: "100g", price: 179 }, { label: "250g", price: 399 }, { label: "500g", price: 749 }],
+    reviews: []
+  },
+  {
+    id: 21,
+    name: "Premium Neem Powder",
+    category: "Other Supplements",
+    basePrice: 499,
+    rating: 4.6,
+    image: productNeemPowder,
+    description: "Sourced from the freshest neem leaves and cold-processed to preserve all bioactive compounds, this pure neem powder is a time-tested detoxifier, skin purifier, and blood cleanser. Used in Ayurveda for centuries.",
+    benefits: ["Natural detoxifier", "Skin purifier & anti-acne", "Blood cleanser", "Sustainably sourced", "No additives or fillers"],
+    sizes: [{ label: "100g", price: 249 }, { label: "250g", price: 499 }, { label: "500g", price: 899 }],
+    reviews: []
+  },
+  {
+    id: 22,
+    name: "Organic Amla Powder",
+    category: "Other Supplements",
+    basePrice: 399,
+    rating: 4.8,
+    image: productAmlaPowder,
+    description: "Made from sun-ripened Indian gooseberries (Amla), this finely milled powder is one of nature's richest sources of Vitamin C. A daily immunity booster, hair nourisher, and digestion aid used in traditional Indian households for generations.",
+    benefits: ["Highest natural Vitamin C", "Immunity booster", "Promotes hair growth", "Aids digestion", "Anti-aging antioxidants"],
+    sizes: [{ label: "100g", price: 199 }, { label: "250g", price: 399 }, { label: "500g", price: 749 }],
+    reviews: []
+  },
+  {
+    id: 23,
+    name: "Natural Mahua Flower Powder",
+    category: "Other Supplements",
+    basePrice: 549,
+    rating: 4.5,
+    image: productMahuaPowder,
+    description: "Sustainably hand-collected from wild Mahua trees in tribal forest regions, this rare flower powder is a traditional energy source, natural sweetener, and adaptogen. Rich in sugars, proteins, and minerals — a taste of India's ancient forest wisdom.",
+    benefits: ["Natural energy source", "Traditional sweet flavor", "Rich in minerals", "Sustainably forest-collected", "Rare tribal superfood"],
+    sizes: [{ label: "100g", price: 279 }, { label: "250g", price: 549 }, { label: "500g", price: 999 }],
     reviews: []
   }
 ];

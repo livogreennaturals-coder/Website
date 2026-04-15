@@ -6,19 +6,21 @@
  * When a customer places an order, this route:
  *   1. Validates the request body (checks required fields are present)
  *   2. Generates a unique order ID (format: LG-XXXXXX)
- *   3. Saves the order to data/orders.json for permanent storage
- *   4. Sends an email notification to bharatsingh.1232365@gmail.com
- *   5. Returns the generated order ID to the frontend for display
+ *   3. Saves the order to PostgreSQL database (primary storage)
+ *   4. Also saves to data/orders.json (backup storage)
+ *   5. Sends an email notification to bharatsingh.1232365@gmail.com
+ *   6. Returns the generated order ID to the frontend for display
  *
  * Routes:
  *   POST /api/orders   → Place a new order and trigger email notification
- *   GET  /api/orders   → Retrieve all saved orders (for admin review)
+ *   GET  /api/orders   → Retrieve all saved orders from the database
  */
 
 import { Router } from "express";
 import type { Request, Response } from "express";
 import { sendOrderEmail, type OrderEmailData } from "../lib/emailService.js";
 import { saveOrder, getAllOrders } from "../lib/orderStore.js";
+import { saveOrderToDb, getAllOrdersFromDb } from "../lib/orderDb.js";
 
 const ordersRouter = Router();
 
@@ -80,8 +82,13 @@ ordersRouter.post("/orders", async (req: Request, res: Response) => {
   // Send email notification (non-blocking — we still save even if email fails)
   const emailSent = await sendOrderEmail(orderData);
 
-  // Save order to JSON file
-  const savedOrder = saveOrder(orderData, emailSent);
+  // Save to PostgreSQL (primary) and JSON file (backup) in parallel
+  const [dbOrder] = await Promise.allSettled([
+    saveOrderToDb(orderData, emailSent),
+    Promise.resolve(saveOrder(orderData, emailSent)),
+  ]);
+
+  const savedDbOrder = dbOrder.status === "fulfilled" ? dbOrder.value : null;
 
   res.status(201).json({
     success: true,
@@ -90,16 +97,22 @@ ordersRouter.post("/orders", async (req: Request, res: Response) => {
     message: emailSent
       ? "Order placed and notification sent successfully."
       : "Order placed successfully. Email notification could not be sent — check EMAIL_USER and EMAIL_PASS secrets.",
-    order: savedOrder,
+    order: savedDbOrder ?? { orderId, ...orderData, emailSent },
   });
 });
 
 /**
- * GET /api/orders — Retrieve all orders (admin use)
+ * GET /api/orders — Retrieve all orders from PostgreSQL (admin use)
  */
-ordersRouter.get("/orders", (_req: Request, res: Response) => {
-  const orders = getAllOrders();
-  res.json({ success: true, count: orders.length, orders });
+ordersRouter.get("/orders", async (_req: Request, res: Response) => {
+  try {
+    const dbOrders = await getAllOrdersFromDb();
+    res.json({ success: true, count: dbOrders.length, orders: dbOrders });
+  } catch {
+    // Fallback to JSON file if DB unavailable
+    const fileOrders = getAllOrders();
+    res.json({ success: true, count: fileOrders.length, orders: fileOrders, source: "file" });
+  }
 });
 
 export default ordersRouter;

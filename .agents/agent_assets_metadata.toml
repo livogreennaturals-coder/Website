@@ -102,6 +102,24 @@ uri = "file://attached_assets/dehy-apple-cinnamon.png"
 type = "image"
 title = "generated_image"
 
+[[generated]]
+id = "aWuY3Ea6l1Eql401sYdgt"
+uri = "file://attached_assets/product-neem-powder.png"
+type = "image"
+title = "neem powder product"
+
+[[generated]]
+id = "z_Bq7APylOLv110VDlWbS"
+uri = "file://attached_assets/product-amla-powder.png"
+type = "image"
+title = "amla powder product"
+
+[[generated]]
+id = "cJjEdfh1UybBLjjYyEy-O"
+uri = "file://attached_assets/product-mahua-powder.png"
+type = "image"
+title = "mahua flower powder product"
+
 [[outputs]]
 id = "XdQ3PNy8TGppROcf-xi1U"
 uri = "file://README.md"

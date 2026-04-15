@@ -1,0 +1,86 @@
+Page Sections (Single Page Design)
+A. Global Header & Navigation (Left-Aligned Text with M-Search Bar):
+
+Left side par simple white text: "[Aapki Website Ka Naam]".
+
+Right side par ek single, unique M-Search Bar. Is bar ke andar grey text ho: "m...".
+
+Search Interaction: Jab koi user search bar mein sirf "m" letter type karega, tab dropdown options niche khulenge:
+
+Moringa (Image) - Pure Moringa Powder
+
+Moringa (Snack) - Twisted Moringa Sticks
+
+Mahua (Flower) - Mahua Flower Powder
+
+[User preference: Is section mein koi dusra 'About' ya 'Contact' text nahi hoga, direct product focus.]
+
+B. Main Product Hero Section (Based on image_0.png, image_1.png, image_2.png pattern):
+
+Use the existing layout pattern of dark textured wood background.
+
+Products: 3 sections honge (one for each product): Neem Powder, Amla Powder, Mahua Flower Powder.
+
+Neem Section:
+
+Image: Neem leaves ka artistic close-up on dark wood.
+
+Title: "Premium Neem Powder"
+
+Benefits (Short): "Nature's powerful detoxifier and skin purifier. Sustainably sourced."
+
+Button: Green, rounded button like in images, but with text: "Buy Now - Rs. [Price]"
+
+Amla Section:
+
+Image: Fresh Amla fruits and a small heap of green-ish amla powder on dark wood.
+
+Title: "Organic Amla Powder"
+
+Benefits (Short): "Immunity booster and hair health elixir. Rich in Vitamin C."
+
+Button: Green button: "Buy Now - Rs. [Price]"
+
+Mahua Section:
+
+Image: Mahua flowers (light beige/yellow) dried or powdered, with a rustic look on dark wood.
+
+Title: "Natural Mahua Flower Powder"
+
+Benefits (Short): "Traditional energy source and sweet flavor enhancer. Sustainably collected."
+
+Button: Green button: "Buy Now - Rs. [Price]"
+
+2. Checkout & Database Integration Logic (Backend)
+Order Creation Sequence:
+
+User clicks "Buy Now" button.
+
+Open a simple, single-page Checkout Form.
+
+Form Fields:
+
+Full Name
+
+Contact Number
+
+Shipping Address
+
+Payment Method (Dropdown: Cash on Delivery, Online Payment)
+
+Backend Logic (User Input Processing): On form submission:
+
+Determine ItemID based on the button clicked.
+
+Calculate TotalAmount based on fixed product price.
+
+Set OrderDate to current timestamp.
+
+Set DeliveryDate (estimated 3-5 days from current date).
+
+Set initial Status to "Confirmed".
+
+Database Connection (PostgreSQL/MySQL): Establish a connection and insert a new record into the orders table.
+
+3. Database Schema Prompt (SQL)
+[Is SQL code ko use karein database table banane ke liye jise aap website backend se connect karenge.]
