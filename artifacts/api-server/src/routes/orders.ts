@@ -83,20 +83,42 @@ ordersRouter.post("/orders", async (req: Request, res: Response) => {
   const emailSent = await sendOrderEmail(orderData);
 
   // Save to PostgreSQL (primary) and JSON file (backup) in parallel
-  const [dbOrder] = await Promise.allSettled([
+  const [dbResult, fileResult] = await Promise.allSettled([
     saveOrderToDb(orderData, emailSent),
     Promise.resolve(saveOrder(orderData, emailSent)),
   ]);
 
-  const savedDbOrder = dbOrder.status === "fulfilled" ? dbOrder.value : null;
+  const savedDbOrder = dbResult.status === "fulfilled" ? dbResult.value : null;
+  const dbError = dbResult.status === "rejected"
+    ? String(dbResult.reason instanceof Error ? dbResult.reason.message : dbResult.reason)
+    : null;
+
+  // Build a clear diagnostic message
+  const diagnostics = {
+    emailSent,
+    dbSaved: savedDbOrder !== null,
+    fileSaved: fileResult.status === "fulfilled",
+    ...(dbError && { dbError: `DB failed: ${dbError}` }),
+    ...(!emailSent && {
+      emailError: "Email failed — run GET /api/debug to diagnose credentials",
+    }),
+  };
+
+  req.log.info(diagnostics, "order result");
 
   res.status(201).json({
     success: true,
     orderId,
     emailSent,
-    message: emailSent
-      ? "Order placed and notification sent successfully."
-      : "Order placed successfully. Email notification could not be sent — check EMAIL_USER and EMAIL_PASS secrets.",
+    dbSaved: savedDbOrder !== null,
+    message: emailSent && savedDbOrder
+      ? "Order placed, saved to database, and email sent."
+      : emailSent
+        ? "Order placed and email sent. Database save failed — check /api/debug."
+        : savedDbOrder
+          ? "Order placed and saved to database. Email failed — check /api/debug."
+          : "Order placed (saved to backup file). Email and database both failed — run GET /api/debug.",
+    diagnostics,
     order: savedDbOrder ?? { orderId, ...orderData, emailSent },
   });
 });
