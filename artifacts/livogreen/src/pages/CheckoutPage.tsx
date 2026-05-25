@@ -152,7 +152,10 @@ function SearchableDropdown({ options, value, onChange, placeholder, disabled }:
 // ─── API URL helper ───────────────────────────────────────────────────────────
 
 function getApiUrl(): string {
-  return `${window.location.protocol}//${window.location.hostname}:8080/api`;
+  // On Replit: the shared proxy routes /api → api-server automatically (no port needed)
+  // In local Docker (single container): same — everything is on the same origin
+  // For local dev with separate terminals: set VITE_API_URL=http://localhost:8080/api in .env.local
+  return (import.meta.env.VITE_API_URL as string | undefined) ?? "/api";
 }
 
 // ─── Checkout Page ────────────────────────────────────────────────────────────

@@ -38,9 +38,15 @@ app.use("/api", router);
 if (process.env.SERVE_STATIC === "true") {
   const staticDir = path.join(process.cwd(), "public");
   app.use(express.static(staticDir));
-  // For client-side routing — always serve index.html for unknown paths
-  app.get("*", (_req, res) => {
-    res.sendFile(path.join(staticDir, "index.html"));
+  // Express v5 removed support for flat wildcard "*" — use middleware instead.
+  // This catches all non-/api GET requests and returns the React index.html
+  // so client-side routing (wouter) works correctly in the Docker container.
+  app.use((req, res, next) => {
+    if (req.method === "GET" && !req.path.startsWith("/api")) {
+      res.sendFile(path.join(staticDir, "index.html"));
+    } else {
+      next();
+    }
   });
   logger.info({ staticDir }, "Serving static frontend files");
 }

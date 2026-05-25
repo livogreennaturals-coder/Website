@@ -19,7 +19,12 @@
 
 import nodemailer from "nodemailer";
 
-const STORE_OWNER_EMAIL = "bharatsingh.1232365@gmail.com";
+// Recipient email for order notifications.
+// Set STORE_OWNER_EMAIL secret to override, otherwise defaults to the sender (EMAIL_USER).
+const STORE_OWNER_EMAIL =
+  process.env["STORE_OWNER_EMAIL"] ??
+  process.env["EMAIL_USER"] ??
+  "livogreen.naturals@gmail.com";
 
 export interface OrderEmailData {
   orderId: string;
