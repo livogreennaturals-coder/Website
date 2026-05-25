@@ -193,5 +193,28 @@
     "total": 499,
     "savedAt": "2026-04-15T18:15:40.976Z",
     "emailSent": true
+  },
+  {
+    "orderId": "LG-814860",
+    "orderDate": "20 April 2026 at 9:05 pm",
+    "customerName": "nikhik",
+    "customerEmail": "gvbnnm@gmail.com",
+    "customerPhone": "6545678865",
+    "address": "fdhgfg, gffhjh",
+    "city": "Ghaziabad",
+    "state": "Uttar Pradesh",
+    "pincode": "201102",
+    "paymentMethod": "Cash on Delivery",
+    "items": [
+      {
+        "name": "Chocolate Moringa Powder",
+        "quantity": 1,
+        "price": 999,
+        "size": "500g"
+      }
+    ],
+    "total": 999,
+    "savedAt": "2026-04-20T15:35:53.393Z",
+    "emailSent": true
   }
 ]
