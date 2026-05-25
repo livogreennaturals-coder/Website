@@ -35,12 +35,33 @@ debugRouter.get("/debug", async (_req: Request, res: Response) => {
     SERVE_STATIC: process.env.SERVE_STATIC ?? "(not set — OK for Replit)",
   };
 
-  // ── 2. Test database connection ──────────────────────────────────────────
+  // ── 2. Test database connection + table existence ────────────────────────
   try {
     await db.execute(sql`SELECT 1`);
     report.database = "✅ Connected — PostgreSQL is reachable";
+
+    // Check if the orders table exists
+    const tableCheck = await db.execute(sql`
+      SELECT EXISTS (
+        SELECT 1 FROM information_schema.tables
+        WHERE table_schema = 'public' AND table_name = 'orders'
+      ) AS exists
+    `);
+    const tableExists = (tableCheck.rows[0] as { exists: boolean })?.exists;
+    report.orders_table = tableExists
+      ? "✅ orders table exists — ready to save orders"
+      : "❌ orders table MISSING — this is why dbSaved is false! Run the init SQL or migrations.";
+
+    if (!tableExists) {
+      report.orders_table_fix =
+        "The 'orders' table was not created. If using docker-compose, stop all containers " +
+        "and run: docker-compose down -v  then  docker-compose --env-file .env.local up --build " +
+        "The '-v' flag deletes the old volume so postgres re-runs the init SQL.";
+    }
   } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err);
+    const raw = err instanceof Error ? err : { message: String(err), cause: undefined };
+    const cause = (raw as unknown as { cause?: Error }).cause;
+    const msg = cause?.message ?? raw.message;
     report.database = `❌ FAILED — ${msg}`;
     if (msg.includes("mongo") || msg.includes("27017")) {
       report.database_hint =

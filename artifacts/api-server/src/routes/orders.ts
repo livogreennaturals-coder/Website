@@ -90,7 +90,17 @@ ordersRouter.post("/orders", async (req: Request, res: Response) => {
 
   const savedDbOrder = dbResult.status === "fulfilled" ? dbResult.value : null;
   const dbError = dbResult.status === "rejected"
-    ? String(dbResult.reason instanceof Error ? dbResult.reason.message : dbResult.reason)
+    ? (() => {
+        const err = dbResult.reason;
+        if (err instanceof Error) {
+          // Drizzle wraps the real PG error in .cause — surface both
+          const cause = (err as unknown as { cause?: Error }).cause;
+          return cause instanceof Error
+            ? `${cause.message}` // actual PostgreSQL error (e.g. "relation does not exist")
+            : err.message;
+        }
+        return String(err);
+      })()
     : null;
 
   // Build a clear diagnostic message
