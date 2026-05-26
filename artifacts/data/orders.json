@@ -238,5 +238,28 @@
     "total": 299,
     "savedAt": "2026-05-25T12:04:50.136Z",
     "emailSent": true
+  },
+  {
+    "orderId": "LG-261976",
+    "orderDate": "26 May 2026 at 11:24 am",
+    "customerName": "Test User",
+    "customerEmail": "test@test.com",
+    "customerPhone": "9999999999",
+    "address": "123 MG Road",
+    "city": "Delhi",
+    "state": "Delhi",
+    "pincode": "110001",
+    "paymentMethod": "Cash on Delivery",
+    "items": [
+      {
+        "name": "Moringa Powder",
+        "quantity": 1,
+        "price": 299,
+        "size": "100g"
+      }
+    ],
+    "total": 299,
+    "savedAt": "2026-05-26T05:54:18.755Z",
+    "emailSent": true
   }
 ]
