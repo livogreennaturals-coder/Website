@@ -43,15 +43,22 @@ app.use(
 const REPLIT_ORIGIN = /^https:\/\/[\w-]+(\.[\w-]+)*\.replit\.(dev|app)$/;
 const LOCALHOST_ORIGIN = /^https?:\/\/localhost(:\d+)?$/;
 
-// Parse any additional allowed origins from the environment
-const extraOrigins: RegExp[] = (process.env.ALLOWED_ORIGINS ?? "")
+// Parse any additional allowed origins from the environment.
+// If ALLOWED_ORIGINS is empty or not set, allowAll = true (permit every origin).
+const rawAllowedOrigins = (process.env.ALLOWED_ORIGINS ?? "")
   .split(",")
   .map((o) => o.trim())
-  .filter(Boolean)
-  .map((o) => new RegExp(`^${o.replace(/\./g, "\\.").replace(/\*/g, "[\\w-]+")}$`));
+  .filter(Boolean);
+
+const allowAll = rawAllowedOrigins.length === 0;
+
+const extraOrigins: RegExp[] = rawAllowedOrigins.map(
+  (o) => new RegExp(`^${o.replace(/\./g, "\\.").replace(/\*/g, "[\\w-]+")}$`)
+);
 
 function isAllowedOrigin(origin: string | undefined): boolean {
-  if (!origin) return true; // allow server-to-server (no Origin header)
+  if (!origin) return true;   // server-to-server — no Origin header
+  if (allowAll) return true;  // no restriction configured → permit all
   return (
     REPLIT_ORIGIN.test(origin) ||
     LOCALHOST_ORIGIN.test(origin) ||
