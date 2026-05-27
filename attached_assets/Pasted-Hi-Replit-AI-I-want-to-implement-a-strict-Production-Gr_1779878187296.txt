@@ -1,0 +1,21 @@
+Hi Replit AI, I want to implement a strict Production-Grade Security and Lock System for the LivoGreen project to safeguard all operational workflows, environment secrets, and sensitive routes. 
+
+Please apply the following security locking mechanisms across the workspace and codebase:
+
+1. Secure Secrets Management Lock:
+- Ensure that sensitive keys (RAZORPAY_KEY_SECRET, SHIPROCKET_PASSWORD, etc.) are strictly read from secure runtime environment variables (process.env) and NEVER hardcoded or leaked into any file repository.
+- Implement a startup sanity check tool that instantly locks and halts the application server boot process if any required operational secrets are missing or improperly configured.
+
+2. Database Network Access and Schema Lock:
+- Enforce strict query-validation parameters using Drizzle ORM to protect against injection attacks.
+- Explicitly lock and disable the automatic table synchronization logic ('sync.ts') in the production environment so that unexpected structural migrations cannot accidentally alter or corrupt the existing Supabase schema tables.
+
+3. Protected Route Security Headers (Helmet Integration):
+- Secure the api-server using standard HTTP security headers. Install and configure 'helmet' middleware.
+- Configure safe Cross-Origin Resource Sharing (CORS) rules to lock and restrict API requests, allowing only authorized origin domains (like my AWS Public IP or official frontend domain) to interact with the backend server.
+
+4. Client-Side Checkout and Cancel Lock:
+- On the Checkout Page, implement client-side validations to lock the checkout button after a single click, preventing duplicate payment order creation or double-charges.
+- On the My Orders page, add state locking logic: the "Cancel Order" button action must be immediately locked with a loading spinner upon submission to prevent multiple cancellation or double-refund requests hitting Razorpay in parallel.
+
+Please enforce these structural security locks cleanly without disturbing the core business logic of payments and shipping. Keep the setup enterprise-grade.
