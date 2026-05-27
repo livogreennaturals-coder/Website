@@ -33,6 +33,7 @@ export function Navbar() {
   const navLinks = [
     { name: "Home", path: "/" },
     { name: "All Products", path: "/products" },
+    { name: "My Orders", path: "/my-orders" },
     { name: "Contact Us", path: "/contact" },
   ];
 

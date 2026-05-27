@@ -1,15 +1,17 @@
 /**
  * lib/orderDb.ts — PostgreSQL Order Storage (Drizzle ORM)
  *
- * Saves every Livogreen order to the PostgreSQL orders table.
- *
- * Functions exported:
- *   saveOrderToDb(order, emailSent) → Inserts a new order row, returns the saved record
- *   getAllOrdersFromDb()            → Returns all orders sorted by newest first
+ * Functions:
+ *   saveOrderToDb          → Insert new order row
+ *   getAllOrdersFromDb      → Return all orders (admin)
+ *   getOrderByRef          → Lookup a single order by orderRef
+ *   updateOrderPayment     → Update paymentStatus / razorpayOrderId / status
+ *   updateOrderTracking    → Save awbCode + trackingUrl from Shiprocket
+ *   cancelOrderInDb        → Mark order as Cancelled, return order data for refund
  */
 
 import { db, ordersTable } from "@workspace/db";
-import { desc } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import type { OrderEmailData } from "./emailService.js";
 
 function getEstimatedDeliveryDate(): string {
@@ -27,69 +29,146 @@ function buildItemId(items: OrderEmailData["items"]): string {
     .join(", ");
 }
 
-/**
- * Extracts the deepest useful error message from a Drizzle/pg error chain.
- * Drizzle wraps the real PostgreSQL error inside .cause — we dig it out.
- */
+function generateTrackingId(orderRef: string): string {
+  const num = orderRef.replace("LG-", "");
+  return `LG-ORDER-${num}`;
+}
+
 function extractPgError(err: unknown): string {
   if (!(err instanceof Error)) return String(err);
-
-  // Walk the cause chain to find the deepest error
   let current: Error = err;
-  const messages: string[] = [err.message];
-
   while ((current as unknown as { cause?: unknown }).cause instanceof Error) {
     current = (current as unknown as { cause: Error }).cause;
-    messages.push(current.message);
-    // pg error objects also have a 'code' property (e.g. '42P01' = undefined_table)
     const pgCode = (current as unknown as { code?: string }).code;
     if (pgCode) {
       const hints: Record<string, string> = {
-        "42P01": "Table 'orders' does not exist — schema sync may have failed at startup",
-        "42703": "Column does not exist — your DB has an outdated schema. Drop the orders table in Supabase and restart the server to recreate it.",
-        "23502": "NOT NULL constraint violation — a required field is missing in the insert",
-        "23505": "Unique constraint violation — duplicate order reference",
-        "28P01": "Authentication failed — wrong DATABASE_URL password",
-        "3D000": "Database does not exist — check DATABASE_URL database name",
+        "42P01": "Table 'orders' does not exist — restart the server to auto-create it",
+        "42703": "Column missing — your DB schema is outdated. Restart to sync.",
+        "23502": "NOT NULL constraint — a required field is empty",
+        "23505": "Duplicate entry — order reference already exists",
       };
-      const hint = hints[pgCode];
-      return hint
-        ? `[PG ${pgCode}] ${current.message} — FIX: ${hint}`
-        : `[PG ${pgCode}] ${current.message}`;
+      return hints[pgCode] ?? `[PG ${pgCode}] ${current.message}`;
     }
   }
-
-  // If no cause chain, return all messages joined
-  return [...new Set(messages)].join(" → ");
+  return err.message;
 }
+
+// ── Insert ─────────────────────────────────────────────────────────────────────
 
 export async function saveOrderToDb(
   order: OrderEmailData,
-  emailSent: boolean
+  emailSent: boolean,
+  isOnlinePayment = false
 ) {
   try {
+    const trackingId = generateTrackingId(order.orderId);
     const [saved] = await db
       .insert(ordersTable)
       .values({
         orderRef: order.orderId,
+        trackingId,
         fullName: order.customerName,
         contactNumber: order.customerPhone,
         itemAddress: `${order.address}, ${order.city}, ${order.state} - ${order.pincode}`,
         itemId: buildItemId(order.items),
         totalAmount: String(order.total),
         paymentMethod: order.paymentMethod,
+        paymentStatus: isOnlinePayment ? "Pending" : "Pending",
         status: "Confirmed",
         estimatedDeliveryDate: getEstimatedDeliveryDate(),
         emailSent,
       })
       .returning();
-
     return saved;
   } catch (err) {
     throw new Error(extractPgError(err));
   }
 }
 
+// ── Read ───────────────────────────────────────────────────────────────────────
+
 export async function getAllOrdersFromDb() {
   return db.select().from(ordersTable).orderBy(desc(ordersTable.orderDate));
+}
+
+export async function getOrderByRef(orderRef: string) {
+  const [order] = await db
+    .select()
+    .from(ordersTable)
+    .where(eq(ordersTable.orderRef, orderRef));
+  return order ?? null;
+}
+
+// ── Update ─────────────────────────────────────────────────────────────────────
+
+export async function updateOrderPayment(
+  orderRef: string,
+  fields: {
+    paymentStatus?: string;
+    razorpayOrderId?: string;
+    status?: string;
+  }
+) {
+  await db
+    .update(ordersTable)
+    .set({
+      ...(fields.paymentStatus && { paymentStatus: fields.paymentStatus }),
+      ...(fields.razorpayOrderId && { razorpayOrderId: fields.razorpayOrderId }),
+      ...(fields.status && { status: fields.status }),
+    })
+    .where(eq(ordersTable.orderRef, orderRef));
+}
+
+export async function updateOrderTracking(
+  orderRef: string,
+  fields: { awbCode: string | null; trackingUrl: string | null }
+) {
+  await db
+    .update(ordersTable)
+    .set({
+      ...(fields.awbCode && { awbCode: fields.awbCode }),
+      ...(fields.trackingUrl && { trackingUrl: fields.trackingUrl }),
+      status: "Shipped",
+    })
+    .where(eq(ordersTable.orderRef, orderRef));
+}
+
+// ── Cancel ─────────────────────────────────────────────────────────────────────
+
+const CANCELLABLE_STATUSES = new Set(["Confirmed", "Pending"]);
+const NON_CANCELLABLE = new Set(["Shipped", "Dispatched", "Delivered", "Cancelled"]);
+
+export async function cancelOrderInDb(orderRef: string): Promise<{
+  success: boolean;
+  reason?: string;
+  order?: typeof ordersTable.$inferSelect;
+}> {
+  const order = await getOrderByRef(orderRef);
+
+  if (!order) {
+    return { success: false, reason: "Order not found" };
+  }
+  if (NON_CANCELLABLE.has(order.status)) {
+    return {
+      success: false,
+      reason: `Order cannot be cancelled — current status is "${order.status}"`,
+    };
+  }
+  if (!CANCELLABLE_STATUSES.has(order.status)) {
+    return { success: false, reason: `Order status "${order.status}" is not cancellable` };
+  }
+
+  await db
+    .update(ordersTable)
+    .set({ status: "Cancelled" })
+    .where(eq(ordersTable.orderRef, orderRef));
+
+  return { success: true, order };
+}
+
+export async function markOrderRefunded(orderRef: string) {
+  await db
+    .update(ordersTable)
+    .set({ paymentStatus: "Refunded" })
+    .where(eq(ordersTable.orderRef, orderRef));
 }

@@ -1,0 +1,37 @@
+Hi Replit AI, I want to implement the complete end-to-end e-commerce order, payment, logistics, and customer cancellation lifecycle for the LivoGreen project. 
+
+Please perform the following updates across the database schema, backend API routes, and frontend UI components simultaneously:
+
+1. Database Schema Update (Drizzle ORM):
+In the 'orders' table schema, please add the following tracking and payment columns:
+- 'payment_status' (varchar: default 'Pending', 'Paid', 'Refunded')
+- 'razorpay_order_id' (varchar, nullable)
+- 'tracking_id' (varchar, unique) -> Auto-generate a unique order/tracking identifier like 'LG-ORDER-XXXXX' upon checkout.
+- 'awb_code' (varchar, nullable) -> To store the official courier tracking number.
+- 'tracking_url' (varchar, nullable) -> To store the live courier tracking link.
+
+2. Backend Payment & Order Flow (Razorpay API):
+- Install the 'razorpay' npm package.
+- Create a POST `/api/payments/create-order` route. If the user selects UPI online payment at checkout, initialize an order in Razorpay using process.env.RAZORPAY_KEY_ID and process.env.RAZORPAY_KEY_SECRET, and save the razorpay_order_id in the database.
+- Create a POST `/api/payments/verify` verification endpoint. Once the payment signature is successfully verified, update 'payment_status' to 'Paid' and trigger the Shiprocket logistics sync.
+
+3. Logistics Integration (Shiprocket API):
+- Write a helper utility to authenticate and communicate with Shiprocket using process.env.SHIPROCKET_EMAIL and process.env.SHIPROCKET_PASSWORD.
+- When an order is confirmed (or paid via UPI), automatically send the customer's full address, contact details, package weight, and item details to Shiprocket's order creation API.
+- Capture the returned 'awb_code' and 'tracking_url' from Shiprocket and update the corresponding order row in the Supabase database.
+
+4. Automated WhatsApp Notifications:
+- Update the notification controller. Once the 'tracking_url' and 'awb_code' are successfully saved, trigger an asynchronous API call to the WhatsApp Business API provider (Interakt/AISENSY).
+- Send an automated, structured template message to the customer's phone number containing their official tracking ID, the live Shiprocket tracking link, and the estimated delivery date.
+
+5. Frontend & Backend Customer "Cancel Order" System (Critical):
+- Create a backend POST `/api/orders/cancel` endpoint. 
+- If a customer clicks "Cancel Order" on the website, verify the order status. If the status is not 'Shipped' or 'Dispatched', change the order status to 'Cancelled' in the database.
+- AUTOMATIC REFUND LOGIC: If the 'payment_status' of the cancelled order was 'Paid' (Online UPI), the backend must instantly call the Razorpay Refund API (`razorpay.payments.refund()`) using the razorpay_order_id to automatically refund the money to the customer's bank account. Flip 'payment_status' to 'Refunded'.
+- Trigger a "Cancellation and Refund Initiated" WhatsApp notification template to the user.
+
+6. Frontend UI Modifications:
+- On the Checkout Page: Add an 'Online UPI Payment' toggle button alongside 'Cash on Delivery'. Integrate the Razorpay checkout script modal to handle the payment gateway popup.
+- On the User's "My Orders" History Page: Display the 'tracking_id' and 'payment_status'. Most importantly, add a "Cancel Order" button next to each active order. Ensure this button is visible ONLY if the order status is 'Pending' or 'Confirmed' (it must be hidden if the status is 'Shipped', 'Dispatched', or 'Delivered').
+
+Keep the codebase clean, highly modular, and production-ready without leaving behind any temporary development code or migration clutter.

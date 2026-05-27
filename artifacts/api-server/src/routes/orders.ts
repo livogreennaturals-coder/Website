@@ -1,52 +1,38 @@
 /**
- * routes/orders.ts — Order API Endpoint
+ * routes/orders.ts — Order API Endpoints
  *
- * Handles incoming POST /api/orders requests from the Livogreen checkout page.
- *
- * When a customer places an order, this route:
- *   1. Validates the request body (checks required fields are present)
- *   2. Generates a unique order ID (format: LG-XXXXXX)
- *   3. Saves the order to PostgreSQL database (primary storage)
- *   4. Also saves to data/orders.json (backup storage)
- *   5. Sends an email notification to bharatsingh.1232365@gmail.com
- *   6. Returns the generated order ID to the frontend for display
- *
- * Routes:
- *   POST /api/orders   → Place a new order and trigger email notification
- *   GET  /api/orders   → Retrieve all saved orders from the database
+ *   POST /api/orders         → Place a new order
+ *   GET  /api/orders         → List all orders (admin)
+ *   POST /api/orders/cancel  → Cancel an order (with auto-refund if Paid)
  */
 
 import { Router } from "express";
 import type { Request, Response } from "express";
 import { sendOrderEmail, type OrderEmailData } from "../lib/emailService.js";
 import { saveOrder, getAllOrders } from "../lib/orderStore.js";
-import { saveOrderToDb, getAllOrdersFromDb } from "../lib/orderDb.js";
+import {
+  saveOrderToDb,
+  getAllOrdersFromDb,
+  cancelOrderInDb,
+  markOrderRefunded,
+} from "../lib/orderDb.js";
+import { refundRazorpayPayment } from "../lib/razorpay.js";
+import { sendCancellationNotification } from "../lib/whatsapp.js";
 
 const ordersRouter = Router();
 
-/**
- * POST /api/orders — Place a new order
- * Body: OrderEmailData fields (customer info, items, total, etc.)
- */
-ordersRouter.post("/orders", async (req: Request, res: Response) => {
-  const body = req.body as Partial<OrderEmailData>;
+// ── POST /api/orders ──────────────────────────────────────────────────────────
 
-  // Validate required fields
+ordersRouter.post("/orders", async (req: Request, res: Response) => {
+  const body = req.body as Partial<OrderEmailData & { isOnlinePayment?: boolean }>;
+
   const requiredFields: (keyof OrderEmailData)[] = [
-    "customerName",
-    "customerEmail",
-    "customerPhone",
-    "address",
-    "city",
-    "state",
-    "pincode",
-    "paymentMethod",
-    "items",
-    "total",
+    "customerName", "customerEmail", "customerPhone",
+    "address", "city", "state", "pincode",
+    "paymentMethod", "items", "total",
   ];
 
-  const missingFields = requiredFields.filter((field) => !body[field]);
-
+  const missingFields = requiredFields.filter((f) => !body[f]);
   if (missingFields.length > 0) {
     res.status(400).json({
       success: false,
@@ -55,9 +41,9 @@ ordersRouter.post("/orders", async (req: Request, res: Response) => {
     return;
   }
 
-  // Generate a unique order ID
   const orderNumber = Math.floor(100000 + Math.random() * 900000);
   const orderId = `LG-${orderNumber}`;
+  const trackingId = `LG-ORDER-${orderNumber}`;
   const orderDate = new Date().toLocaleString("en-IN", {
     timeZone: "Asia/Kolkata",
     dateStyle: "long",
@@ -79,12 +65,12 @@ ordersRouter.post("/orders", async (req: Request, res: Response) => {
     total: body.total!,
   };
 
-  // Send email notification (non-blocking — we still save even if email fails)
+  const isOnlinePayment = body.isOnlinePayment === true;
+
   const emailSent = await sendOrderEmail(orderData);
 
-  // Save to PostgreSQL (primary) and JSON file (backup) in parallel
   const [dbResult, fileResult] = await Promise.allSettled([
-    saveOrderToDb(orderData, emailSent),
+    saveOrderToDb(orderData, emailSent, isOnlinePayment),
     Promise.resolve(saveOrder(orderData, emailSent)),
   ]);
 
@@ -93,48 +79,106 @@ ordersRouter.post("/orders", async (req: Request, res: Response) => {
     ? (dbResult.reason instanceof Error ? dbResult.reason.message : String(dbResult.reason))
     : null;
 
-  // Build a clear diagnostic message
   const diagnostics = {
     emailSent,
     dbSaved: savedDbOrder !== null,
     fileSaved: fileResult.status === "fulfilled",
     ...(dbError && { dbError: `DB failed: ${dbError}` }),
-    ...(!emailSent && {
-      emailError: "Email failed — run GET /api/debug to diagnose credentials",
-    }),
+    ...(!emailSent && { emailError: "Email failed — check /api/debug" }),
   };
 
-  req.log.info(diagnostics, "order result");
+  req.log.info({ ...diagnostics, orderId, trackingId }, "order placed");
 
   res.status(201).json({
     success: true,
     orderId,
+    trackingId,
     emailSent,
     dbSaved: savedDbOrder !== null,
     message: emailSent && savedDbOrder
       ? "Order placed, saved to database, and email sent."
-      : emailSent
-        ? "Order placed and email sent. Database save failed — check /api/debug."
-        : savedDbOrder
-          ? "Order placed and saved to database. Email failed — check /api/debug."
-          : "Order placed (saved to backup file). Email and database both failed — run GET /api/debug.",
+      : "Order placed successfully.",
     diagnostics,
-    order: savedDbOrder ?? { orderId, ...orderData, emailSent },
+    order: savedDbOrder ?? { orderId, trackingId, ...orderData, emailSent },
   });
 });
 
-/**
- * GET /api/orders — Retrieve all orders from PostgreSQL (admin use)
- */
+// ── GET /api/orders ───────────────────────────────────────────────────────────
+
 ordersRouter.get("/orders", async (_req: Request, res: Response) => {
   try {
     const dbOrders = await getAllOrdersFromDb();
     res.json({ success: true, count: dbOrders.length, orders: dbOrders });
   } catch {
-    // Fallback to JSON file if DB unavailable
     const fileOrders = getAllOrders();
     res.json({ success: true, count: fileOrders.length, orders: fileOrders, source: "file" });
   }
+});
+
+// ── POST /api/orders/cancel ───────────────────────────────────────────────────
+
+ordersRouter.post("/orders/cancel", async (req: Request, res: Response) => {
+  const { orderRef, customerPhone } = req.body as {
+    orderRef?: string;
+    customerPhone?: string;
+  };
+
+  if (!orderRef) {
+    res.status(400).json({ success: false, error: "orderRef is required" });
+    return;
+  }
+
+  // Cancel in DB — checks status internally
+  const result = await cancelOrderInDb(orderRef);
+
+  if (!result.success) {
+    res.status(400).json({ success: false, error: result.reason });
+    return;
+  }
+
+  const order = result.order!;
+  let refundId: string | null = null;
+  let refundInitiated = false;
+
+  // Auto-refund if the order was paid online
+  if (order.paymentStatus === "Paid" && order.razorpayOrderId) {
+    try {
+      refundId = await refundRazorpayPayment(
+        order.razorpayOrderId,
+        Number(order.totalAmount)
+      );
+      await markOrderRefunded(orderRef);
+      refundInitiated = true;
+      req.log.info({ orderRef, refundId }, "Razorpay refund initiated");
+    } catch (err) {
+      req.log.error({ err, orderRef }, "Razorpay refund failed — manual refund required");
+    }
+  }
+
+  // WhatsApp cancellation notification
+  const phone = customerPhone ?? order.contactNumber;
+  if (phone) {
+    await sendCancellationNotification({
+      phone,
+      customerName: order.fullName,
+      orderId: orderRef,
+      refundInitiated,
+    });
+  }
+
+  req.log.info({ orderRef, refundInitiated }, "Order cancelled");
+
+  res.json({
+    success: true,
+    orderRef,
+    status: "Cancelled",
+    paymentStatus: refundInitiated ? "Refunded" : order.paymentStatus,
+    refundInitiated,
+    refundId,
+    message: refundInitiated
+      ? "Order cancelled and full refund initiated to your payment method."
+      : "Order cancelled successfully.",
+  });
 });
 
 export default ordersRouter;

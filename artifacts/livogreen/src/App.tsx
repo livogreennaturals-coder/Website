@@ -29,6 +29,7 @@ import { ProductsPage } from "@/pages/ProductsPage";
 import { ProductDetailPage } from "@/pages/ProductDetailPage";
 import { ContactPage } from "@/pages/ContactPage";
 import { CheckoutPage } from "@/pages/CheckoutPage";
+import { MyOrdersPage } from "@/pages/MyOrdersPage";
 
 const queryClient = new QueryClient();
 
@@ -44,6 +45,7 @@ function Router() {
           <Route path="/product/:id" component={ProductDetailPage} />
           <Route path="/contact" component={ContactPage} />
           <Route path="/checkout" component={CheckoutPage} />
+          <Route path="/my-orders" component={MyOrdersPage} />
           <Route component={NotFound} />
         </Switch>
       </main>
