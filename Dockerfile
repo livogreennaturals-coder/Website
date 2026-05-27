@@ -33,7 +33,7 @@ COPY artifacts/api-server/package.json ./artifacts/api-server/
 COPY artifacts/livogreen/package.json  ./artifacts/livogreen/
 
 # Install all dependencies (dev + prod) for building
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --no-frozen-lockfile
 
 # ---------------------------------------------------------------------------
 # STAGE 2: Build the React frontend
