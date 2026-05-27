@@ -52,3 +52,8 @@ externalPort = 3000
 [[ports]]
 localPort = 22563
 externalPort = 3002
+
+[userenv]
+
+[userenv.shared]
+VITE_RAZORPAY_KEY_ID = "rzp_test_SuLmqwMrMDnVjI"

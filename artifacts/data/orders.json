@@ -330,5 +330,28 @@
     "total": 598,
     "savedAt": "2026-05-27T10:13:55.083Z",
     "emailSent": true
+  },
+  {
+    "orderId": "LG-408743",
+    "orderDate": "27 May 2026 at 3:55 pm",
+    "customerName": "Bharat",
+    "customerEmail": "hdsjhcabsadbc@gmail.com",
+    "customerPhone": "2345676543",
+    "address": "hcbxdsb, dcbudbjdusbc",
+    "city": "Silchar",
+    "state": "Assam",
+    "pincode": "201202",
+    "paymentMethod": "Online Payment (Razorpay)",
+    "items": [
+      {
+        "name": "Chocolate Moringa Powder",
+        "quantity": 1,
+        "price": 299,
+        "size": "100g"
+      }
+    ],
+    "total": 299,
+    "savedAt": "2026-05-27T10:25:57.409Z",
+    "emailSent": true
   }
 ]
